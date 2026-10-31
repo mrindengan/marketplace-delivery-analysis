@@ -133,7 +133,7 @@ Verdict: does not hold yet (Claude), 2026-10-29. Objection 1 has no hours figure
 ## D-12 Date conflicts in `core.orders`: keep all orders, one flag per date pair (option C)
 Status: provisional (revisit condition below). Date: 2026-10-30. Compiled by AI from my words. Claude's proposals are marked.
 Claim: All 1,382 orders with a date conflict stay in `raw` and `core`; no row is changed or deleted. There is one flag per date pair: (a) delivered to the customer before the carrier hand-over (23 orders); (b) carrier hand-over before approval (1,359 orders). A KPI that uses the columns of a pair excludes only the orders flagged for that pair; a KPI that uses neither pair excludes nothing. A missing date is not a conflict (flag false, not NULL). (The NULL wording is Claude's proposal; I said yes.)
-Evidence (psql on `core.orders`, 2026-10-30; the queries were typed in psql, no SQL file):
+Evidence (psql on `core.orders`, 2026-10-30; typed in psql, now saved as checks 1 to 3 in `sql/06_data_quality_checks.sql`):
 1. Customer-delivered before carrier hand-over: 23, all `delivered`; gap from 00:23:18 to 16 days 02:18:29.
 2. Carrier hand-over before approval: 1,359 (1,350 `delivered`, 9 `shipped`); gap from 00:00:21 to 171 days 05:15:22.
 3. Approval before purchase: 0.
@@ -154,7 +154,7 @@ Verdict: holds (Claude), 2026-10-30. Both blocking objections are answered and t
 Status: provisional (revisit condition below). Date: 2026-10-31. Compiled by AI from my words. Claude's proposals are marked.
 Claim: K8 to K10 keep all reviews. The review section shows both groups of late-order reviews next to on-time: reviewed while still waiting, and reviewed after arrival. The headline is the while-waiting group. K10 appears two ways: with all late orders, and with the after-arrival group only. The gaps below are rough (about 2.0 and 0.8 stars, from rounded averages on raw review rows); the real values are computed at order level in Step 5. (The two K10 versions and the layout are Claude's wording; I said yes to the layout.)
 Layout (Claude's wording; I said yes): headline = late orders reviewed while still waiting; comparison = late orders reviewed after arrival; baseline = on-time orders.
-Evidence (psql, 2026-10-31; the queries were typed in psql, no SQL file):
+Evidence (psql, 2026-10-31; typed in psql, now saved as checks 5 to 7 in `sql/06_data_quality_checks.sql`):
 1. Step 0: 85 `review_creation_date` values have a time of day; comparisons use calendar days (`::date`), as in D-07.
 2. Review rows on delivered orders: 96,353 (95,824 orders). Written before the delivery day: 5,126 rows (5,100 orders), 5.3%; the largest gap is 186 days.
 3. Of those, 4,777 rows are on late orders (D-07). That is 75% of the 6,409 late-order review rows. Late orders are about 6.8% of delivered orders.
@@ -173,7 +173,7 @@ Verdict: holds (Claude), 2026-10-31. The blocking objection is answered and the 
 ## D-14 Products with no category: one extra group, "Uncategorised" (option A)
 Status: provisional. Date: 2026-10-31. Compiled by AI from my words. Claude's proposals are marked.
 Claim: In the Step 5 category breakdown, order items whose product has no category go into one extra group called "Uncategorised". The report shows the group's size next to it, for example "Uncategorised (1,603 items, 1.4%)". (The name and the size note are Claude's proposals; I said I do not mind.)
-Evidence (psql, 2026-10-31; the query was typed in psql, no SQL file):
+Evidence (psql, 2026-10-31; typed in psql, now saved as check 12 in `sql/06_data_quality_checks.sql`):
 1. 610 products have no category (of 32,951), and all 610 were sold at least once.
 2. 1,603 of 112,650 order items (1.4%) belong to them, across 1,451 orders.
 3. The join lost and multiplied no rows (`item_rows` = 112,650).

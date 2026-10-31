@@ -1,0 +1,52 @@
+# Decision index
+
+One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (derived text, adds nothing new). If this file and the full record disagree, the record wins. Add a line here whenever a new D or M entry is added.
+
+## Key numbers
+- Orders 99,441. Delivered orders with a delivery date (K6 population) 96,470. Late orders 6,535 by calendar date (7,827 by exact timestamp) (D-07).
+- Order items 112,650. Products 32,951. Review rows 99,224; review rows on delivered orders 96,353.
+
+## Major decisions (D)
+- **D-01** Levers: fund all three in priority order (option B).
+- **D-02** Success metric: late rate.
+- **D-03** No promised target.
+- **D-04** Out of scope.
+- **D-05** Persona and decision frame.
+- **D-06** Multi-seller orders in seller KPIs: option C.
+- **D-07** Late = delivered day after promised day, compared as calendar dates; delivery on the promised day is on time.
+- **D-08** Late-rate denominator: option D with guard G2.
+- **D-09** Seller minimum-order threshold: 30.
+- **D-10** The 2 untranslated categories get hand-added English labels in `core` (71 from the file + 2 = 73).
+- **D-11** No P1-lite: all 9 tables, finish by Sun 15 Nov or earlier.
+- **D-12** The 1,382 date-conflict orders are kept; one flag per date pair; a missing date is not a conflict.
+- **D-13** Early reviews are kept; late orders reviewed while waiting (1.84, 13.5 days late) are shown next to late orders reviewed after arrival (3.53) and on time (4.29); K10 two ways; wording "scored lower".
+- **D-14** The 610 products with no category (1,603 items, 1.4%) form one group, "Uncategorised", shown with its size.
+
+## Minor decisions (M)
+- **M-01** K4 is grouped by purchase month.
+- **M-02** SQL file names for K1 to K5.
+- **M-03** K6 = median calendar days from purchase to delivery, on the 96,470 delivered orders.
+- **M-04** K7 = mean days late on late orders (mean 10.6, median 7, 6,534 orders).
+- **M-05** The 646 delivered orders with no review are left out of the review KPIs only.
+- **M-06** Multi-review orders: a shared score is kept; orders whose reviews differ are left out (202 orders).
+- **M-07** K10 = mean score of on-time orders minus mean score of late orders.
+- **M-08** Review KPIs use delivered orders with a usable review.
+- **M-09** SQL file names for K6 to K10.
+- **M-10** Load with `\copy` from psql, one line per table.
+- **M-11** Primary keys: orders `order_id`; order_items (`order_id`, `order_item_id`); customers `customer_id`; sellers `seller_id`.
+- **M-12** Rerun protection: `DROP TABLE IF EXISTS` and `TRUNCATE`.
+- **M-13** Typed tables live in schema `core`.
+- **M-14** Column types in `core`: ids text, money `numeric(10,2)`, timestamps as timestamp.
+- **M-15** Key of `core.reviews` is (`review_id`, `order_id`).
+- **M-16** Column types in `core.reviews`.
+- **M-17** Products table; foreign key `order_items.product_id` to products added (0 orphans).
+- **M-18** Category translation table, key `product_category_name`.
+- **M-19** Payments table, key (`order_id`, `payment_sequential`); foreign key to orders.
+- **M-20** Geolocation: no primary or foreign key; collapsing to one row per prefix is not decided.
+- **M-21** `NOT NULL` on `order_items.product_id`.
+- **M-22** The data-quality log is `docs/data_quality_log.md`.
+- **M-23** The 1 order delivered on its purchase day is kept.
+- **M-24** Any-early rule for orders with an early and a later review.
+- **M-25** The 1 delivered order with no payment row is kept.
+- **M-26** The 383 zero-freight items are kept.
+- **M-27** The 789 shared review_ids are kept (one person and one score each).

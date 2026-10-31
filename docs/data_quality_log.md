@@ -1,6 +1,6 @@
 # Data quality log
 
-AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim). Source: psql queries on the `core` tables, typed 2026-10-30 and 2026-10-31. Each entry has the issue, the count, the decision and the KPI impact. The decisions are in `docs/decisions.md`.
+AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim). Source: psql queries on the `core` tables, typed 2026-10-30 and 2026-10-31 and saved in `sql/06_data_quality_checks.sql`. Each entry has the issue, the count, the decision and the KPI impact. The decisions are in `docs/decisions.md`.
 
 | Issue | Count | Decision | KPI impact |
 |---|---|---|---|
