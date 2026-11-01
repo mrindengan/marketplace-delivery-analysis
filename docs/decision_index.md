@@ -21,6 +21,8 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **D-12** The 1,382 date-conflict orders are kept; one flag per date pair; a missing date is not a conflict.
 - **D-13** Early reviews are kept; late orders reviewed while waiting (1.84, 13.5 days late) are shown next to late orders reviewed after arrival (3.53) and on time (4.29); K10 two ways; wording "scored lower".
 - **D-14** The 610 products with no category (1,603 items, 1.4%) form one group, "Uncategorised", shown with its size.
+- **D-15** Region question = straight-line km between seller and customer zip-prefix points; multi-seller orders (1,275 of 96,470 delivered) left out of the distance analysis only, option A.
+- **D-16** Zip-prefix location = median of its points; prefixes with under 80% of points within 50 km of the median (138), and orders with no location, are left out of the distance analysis and counted (provisional, defense pending).
 
 ## Minor decisions (M)
 - **M-01** K4 is grouped by purchase month.
@@ -42,7 +44,7 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-17** Products table; foreign key `order_items.product_id` to products added (0 orphans).
 - **M-18** Category translation table, key `product_category_name`.
 - **M-19** Payments table, key (`order_id`, `payment_sequential`); foreign key to orders.
-- **M-20** Geolocation: no primary or foreign key; collapsing to one row per prefix is not decided.
+- **M-20** Geolocation: no primary or foreign key; collapsing to one point per prefix is decided in D-16.
 - **M-21** `NOT NULL` on `order_items.product_id`.
 - **M-22** The data-quality log is `docs/data_quality_log.md`.
 - **M-23** The 1 order delivered on its purchase day is kept.
@@ -50,3 +52,5 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-25** The 1 delivered order with no payment row is kept.
 - **M-26** The 383 zero-freight items are kept.
 - **M-27** The 789 shared review_ids are kept (one person and one score each).
+- **M-28** Prefix views `geo_prefix`, `geo_prefix_med`, `geo_agree` live in schema `core`.
+- **M-29** DF check: 171 of 2,056 DF orders left out, 159 from missing customer locations.
