@@ -142,3 +142,29 @@ JOIN    core.customers AS c ON c.customer_id = os.customer_id
 LEFT JOIN core.geo_agree AS ga ON ga.geolocation_zip_code_prefix = s.seller_zip_code_prefix
 LEFT JOIN core.geo_agree AS gc ON gc.geolocation_zip_code_prefix = c.customer_zip_code_prefix
 WHERE   c.customer_state = 'DF';
+
+-- Grain: one row per DF customer zip prefix with no location.
+-- Expected: all_orders = 159 on every row.
+-- Structure AI-drafted from the DF check record (fill-in scaffold); blanks filled by me, 1 Nov 2026.
+WITH one_seller AS (
+        SELECT  o.order_id,
+                o.customer_id,
+                MIN(i.seller_id) AS seller_id
+        FROM    core.orders AS o
+        JOIN    core.order_items AS i ON i.order_id = o.order_id
+        WHERE   o.order_status = 'delivered'
+                AND o.order_delivered_customer_date IS NOT NULL
+        GROUP BY o.order_id, o.customer_id
+        HAVING  COUNT(DISTINCT i.seller_id) = 1
+)
+SELECT  c.customer_zip_code_prefix,
+        COUNT(*) AS orders,
+        SUM(COUNT(*)) OVER () AS all_orders
+FROM    one_seller AS os
+JOIN    core.customers AS c ON c.customer_id = os.customer_id
+LEFT JOIN core.geo_agree AS gc
+        ON gc.geolocation_zip_code_prefix = c.customer_zip_code_prefix
+WHERE   c.customer_state = 'DF'
+  AND   gc.geolocation_zip_code_prefix IS NULL
+GROUP BY c.customer_zip_code_prefix
+ORDER BY orders DESC;

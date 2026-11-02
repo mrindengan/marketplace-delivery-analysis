@@ -22,7 +22,9 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **D-13** Early reviews are kept; late orders reviewed while waiting (1.84, 13.5 days late) are shown next to late orders reviewed after arrival (3.53) and on time (4.29); K10 two ways; wording "scored lower".
 - **D-14** The 610 products with no category (1,603 items, 1.4%) form one group, "Uncategorised", shown with its size.
 - **D-15** Region question = straight-line km between seller and customer zip-prefix points; multi-seller orders (1,275 of 96,470 delivered) left out of the distance analysis only, option A.
-- **D-16** Zip-prefix location = median of its points; prefixes with under 80% of points within 50 km of the median (138), and orders with no location, are left out of the distance analysis and counted (provisional, defense pending).
+- **D-16** Zip-prefix location = median of its points; prefixes with under 80% of points within 50 km of the median (138), and orders with no location, are left out of the distance analysis and counted (698 of 95,195, 0.73%); provisional, verdict holds.
+- **D-17** The 159 DF orders whose customer prefix has no location (65 prefixes) stay out of the distance analysis and are flagged, option A; no fallback centre.
+- **D-18** One impossible-distance order (8,678 km; customer prefix 83252 sits in Iberia with 2 points) is left out by name, option B; no new rule. Tally left out of the distance analysis: 1,974 of 96,470 (2.05%).
 
 ## Minor decisions (M)
 - **M-01** K4 is grouped by purchase month.
@@ -54,3 +56,4 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-27** The 789 shared review_ids are kept (one person and one score each).
 - **M-28** Prefix views `geo_prefix`, `geo_prefix_med`, `geo_agree` live in schema `core`.
 - **M-29** DF check: 171 of 2,056 DF orders left out, 159 from missing customer locations.
+- **M-30** Multi-seller sanity check (D-15): no flag line, the numbers are the caveat (gap median 111 km, 90th percentile 488 km, maximum 2,337 km; 1,262 orders).
