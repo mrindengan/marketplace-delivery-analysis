@@ -25,6 +25,8 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **D-16** Zip-prefix location = median of its points; prefixes with under 80% of points within 50 km of the median (138), and orders with no location, are left out of the distance analysis and counted (698 of 95,195, 0.73%); provisional, verdict holds.
 - **D-17** The 159 DF orders whose customer prefix has no location (65 prefixes) stay out of the distance analysis and are flagged, option A; no fallback centre.
 - **D-18** One impossible-distance order (8,678 km; customer prefix 83252 sits in Iberia with 2 points) is left out by name, option B; no new rule. Tally left out of the distance analysis: 1,974 of 96,470 (2.05%).
+- **D-19** D-15 test: the median journey time (carrier hand-over to delivery) rises with straight-line km across the five bands (3, 7, 8, 10, 14 days; means 3.9 to 17.1); the median is used because the late tail pulls the mean; km is a coarse proxy; final.
+- **D-20** The late rate is higher in the farther bands (4.58%, 6.47%, 7.27%, 7.57%, 11.72%) on 94,496 one-seller orders; the promise grows with distance too (16 to 33 median days); association only, state, category and seller not separated; final.
 
 ## Minor decisions (M)
 - **M-01** K4 is grouped by purchase month.
@@ -57,3 +59,6 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-28** Prefix views `geo_prefix`, `geo_prefix_med`, `geo_agree` live in schema `core`.
 - **M-29** DF check: 171 of 2,056 DF orders left out, 159 from missing customer locations.
 - **M-30** Multi-seller sanity check (D-15): no flag line, the numbers are the caveat (gap median 111 km, 90th percentile 488 km, maximum 2,337 km; 1,262 orders).
+- **M-31** Journey-time check before choosing (D-12): compare the median journey time of the pair-b orders with the others, decided after seeing the numbers.
+- **M-32** Journey time leaves out only the 23 orders delivered before the carrier hand-over (option B); tally left out of the distance analysis at most 1,997 of 96,470 (2.07%).
+- **M-33** Distance bands: 0, 200, 450, 800 and 1,500 km (five bands, under at each edge); exact quartile edges rejected.
