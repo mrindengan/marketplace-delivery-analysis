@@ -27,6 +27,9 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **D-18** One impossible-distance order (8,678 km; customer prefix 83252 sits in Iberia with 2 points) is left out by name, option B; no new rule. Tally left out of the distance analysis: 1,974 of 96,470 (2.05%).
 - **D-19** D-15 test: the median journey time (carrier hand-over to delivery) rises with straight-line km across the five bands (3, 7, 8, 10, 14 days; means 3.9 to 17.1); the median is used because the late tail pulls the mean; km is a coarse proxy; final.
 - **D-20** The late rate is higher in the farther bands (4.58%, 6.47%, 7.27%, 7.57%, 11.72%) on 94,496 one-seller orders; the promise grows with distance too (16 to 33 median days); association only, state, category and seller not separated; final.
+- **D-21** By-state table by customer state: all 27 states shown with the order count beside every rate, sorted by late orders; states under 100 delivered orders (RR, AP, AC) marked small; none under 30; final.
+- **D-22** Late orders pile up in SP (1,820 late, 27.85% of late orders, rate 4.49%) and RJ (1,495, 22.88%, rate 12.11%); the table shows where, not why; delivered orders only; framing and recommendations are not part of Step 5; final.
+- **D-23** Category table: an order counts in every category it contains (option A); the rows overlap (97,268 order-category pairs against 96,470 orders); the 780 mixed orders are late less often (2.18% against 6.81%); final.
 
 ## Minor decisions (M)
 - **M-01** K4 is grouped by purchase month.
@@ -62,3 +65,7 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-31** Journey-time check before choosing (D-12): compare the median journey time of the pair-b orders with the others, decided after seeing the numbers.
 - **M-32** Journey time leaves out only the 23 orders delivered before the carrier hand-over (option B); tally left out of the distance analysis at most 1,997 of 96,470 (2.07%).
 - **M-33** Distance bands: 0, 200, 450, 800 and 1,500 km (five bands, under at each edge); exact quartile edges rejected.
+- **M-34** By-state columns: delivered orders, late orders, late rate, share of all late orders; sorted by late orders; `sql/17_late_by_state.sql`.
+- **M-35** Category key = English label (73 names, 73 distinct labels); no category = "Uncategorised"; `sql/18_multi_category_size.sql`.
+- **M-36** Category table columns: orders containing the category, late orders, late rate, share of all late orders (denominator 6,534), mark; sorted by late orders; shares add to about 100.26%; `sql/20_late_by_category.sql`.
+- **M-37** Categories under 100 delivered orders are marked small (22 of 74); all stay in the table.

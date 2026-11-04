@@ -1,4 +1,4 @@
-# Project rules (short form; rules version 31 Oct 2026)
+# Project rules (short form; rules version 3 Nov 2026)
 
 Full rules: C:\Users\matth\Documents\portfolio-projects\_coach\00-rules.md. That file wins if this one disagrees.
 
