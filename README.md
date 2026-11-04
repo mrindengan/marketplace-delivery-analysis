@@ -52,8 +52,9 @@ Rejected rows: 0. Every CSV row loaded into `raw`, and every `raw` row into `cor
 ### The 2 translations added by hand (D-10)
 `portateis_cozinha_e_preparadores_de_alimentos` became `food_prep_and_small_kitchen_appliances`, and `pc_gamer` stays `pc_gamer`. They are not from the source data. I wrote the first label from its meaning, using Google Translate and an AI cross-check, with no dictionary. They sit in `core` only, through their own labeled `INSERT`; `raw` stays an exact copy of the CSV.
 
-### Known limits and open items
-- 814 review rows share a `review_id`; to inspect in Step 4.
-- 99,441 orders but 99,440 with payments, so one order has no payment row (to verify in Step 4).
-- `order_items.product_id` can be NULL by definition; today it has 0 NULLs, and NOT NULL is not decided.
-- Geolocation is kept as loaded, with about 53 rows per prefix. Collapsing it to one row per prefix is not decided, and no KPI uses it yet.
+### Known limits and open items (updated after Step 4 and Step 5)
+<!-- AI-drafted from M-21, M-25, M-27, D-16 and M-28 (derived text), 5 Nov 2026 -->
+- 814 review rows share a `review_id`: 789 review IDs, each one customer's review attached to several of that customer's orders, with the same score on every row. All rows are kept (M-27).
+- One order has no payment row (99,441 orders, 99,440 with payments). It is kept and logged; no KPI uses payments (M-25).
+- `order_items.product_id` now has a NOT NULL rule (M-21).
+- Geolocation stays as loaded in `core`. For the distance analysis each zip prefix is placed at the median of its points, in views defined in `sql/07_geo_prefix.sql` (D-16, M-28).

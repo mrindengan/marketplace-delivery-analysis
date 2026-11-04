@@ -3,7 +3,7 @@
 One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (derived text, adds nothing new). If this file and the full record disagree, the record wins. Add a line here whenever a new D or M entry is added.
 
 ## Key numbers
-- Orders 99,441. Delivered orders with a delivery date (K6 population) 96,470. Late orders 6,535 by calendar date (7,827 by exact timestamp) (D-07).
+- Orders 99,441. Delivered orders with a delivery date (K6 population) 96,470. Late orders 6,534 by calendar date (7,826 by exact timestamp) on the 96,470 (D-07; `sql/kpi_01`); the notebook's 6,535 and 7,827 were on the earlier 96,476 base.
 - Order items 112,650. Products 32,951. Review rows 99,224; review rows on delivered orders 96,353.
 
 ## Major decisions (D)

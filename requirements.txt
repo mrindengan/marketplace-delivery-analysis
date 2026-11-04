@@ -1,9 +1,5 @@
 # Python packages for marketplace-delivery-analysis (Python 3.13, Windows)
 # Install: pip install -r requirements.txt
-# Then install stadata separately, without its pinned dependencies:
-#   pip install stadata==1.0.0 --no-deps
-# Reason: stadata 1.0.0 pins lxml<5.0.0, which has no Windows wheel for Python 3.13
-# and fails to build without the Microsoft C++ Build Tools.
 asttokens==3.0.2
 certifi==2026.7.22
 charset-normalizer==3.5.2

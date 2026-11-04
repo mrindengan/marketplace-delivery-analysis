@@ -1,4 +1,5 @@
 -- Grain: one row per order. Population: delivered orders with a delivered date.
+-- Expected: 96,470 orders, 6,534 late, 89,936 on time, 7,826 late by exact timestamp, 6.77% (run 1 Nov).
 WITH base AS (
     SELECT  order_id, 
             order_delivered_customer_date, 
@@ -17,6 +18,7 @@ SELECT  COUNT(*) AS total,
 FROM base;
 
 -- Grain: one row per purchase month. Population: delivered orders with a delivered date.
+-- Expected: the rows add to 96,470 orders and 6,534 late (run 1 Nov).
 WITH base AS (
     SELECT  order_id,
             order_purchase_timestamp,

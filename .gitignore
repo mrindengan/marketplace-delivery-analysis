@@ -1,10 +1,10 @@
 # Local Python environment (machine-specific, never commit)
 .venv/
 
-# Secrets (BPS API token, DB password)
+# Secrets (DB password)
 .env
 
-# Raw data: downloaded files are fetched by scripts, never committed
+# Raw data: the Olist CSVs are downloaded by hand from Kaggle and never committed (licence CC BY-NC-SA 4.0)
 data/raw/
 *.csv
 *.zip

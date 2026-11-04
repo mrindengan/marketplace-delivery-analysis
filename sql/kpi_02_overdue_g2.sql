@@ -1,4 +1,5 @@
 -- Grain: one row per purchase month. Population: all orders, any status.
+-- Expected: the rows add to 99,441 orders and 2,961 overdue (run 1 Nov).
 WITH snap AS (
     SELECT  GREATEST(MAX(order_purchase_timestamp), 
             MAX(order_approved_at), 

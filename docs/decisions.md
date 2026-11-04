@@ -67,6 +67,7 @@ Options rejected: exact timestamps, because they call every same-day delivery la
 Objection: the rule cuts late orders by 1,292 (16.5%); did I make the numbers look better? My answer: the reason above, and I report the raw-rule count (7,827) next to 6,535, to be responsible with the decision.
 I would change my mind if: the promise had an hour, not only a date (check 3: it does not).
 Verdict: holds (Claude), 2026-10-26.
+Update 2026-11-05 (derived from `sql/kpi_01`, run 1 Nov): on the 96,470 base of D-08 the counts are 6,534 by calendar date and 7,826 by exact timestamp; 6,535 and 7,827 above were on the earlier 96,476 base. The decision is unchanged.
 
 ## D-08 Late-rate denominator: option D with guard G2
 Status: provisional. Date: 2026-10-26. Compiled by AI from my words.
@@ -81,6 +82,7 @@ Objections and my answers:
 Step 5 to-do: the last 1-2 months before the snapshot may show a falsely low G2 (orders not yet due); mark them incomplete. Recount the late orders on the 96,470 (it may be up to 6 below 6,535).
 I would change my mind if: more tables or data explained why orders were canceled, not delivered or stuck (for example a reason or status history).
 Verdict: holds (Claude), 2026-10-26.
+Update 2026-11-05: the recount is done (6,534 late, `sql/kpi_01` and `sql/kpi_04`). Marking the last 1-2 months of G2 incomplete is still open (Step 5 queue).
 
 ## D-09 Seller minimum-order threshold: 30
 Status: provisional. Date: 2026-10-26. Compiled by AI from my words.
@@ -188,7 +190,7 @@ I would change my mind if: the order items with no category are a bigger chunk, 
 Claude's note, not mine: this differs from D-10's option C, because a catch-all bucket there would have merged real categories, and this group has no category to merge.
 Verdict: holds (Claude), 2026-10-31. The blocking objection is answered and the counts are known.
 
-## D-15 Region question: route distance in km; multi-seller orders left out of it (option A)
+## D-15 Region question: straight-line distance in km; multi-seller orders left out of it (option A)
 Status: provisional. Date: 2026-11-01. Compiled by AI from my words.
 Claim: The region analysis asks whether the straight-line distance in km between the seller's and the customer's zip-prefix points is related to the late rate. Orders with more than one seller are left out of the distance analysis only, and the count is stated wherever the result appears. Region tables by state still keep them (D-06); distance is the one exception, because an order with two sellers has no single start point (Claude's reason; I said yes).
 Why distance: a same-state or different-state flag would treat a neighbouring state and a far state as the same.

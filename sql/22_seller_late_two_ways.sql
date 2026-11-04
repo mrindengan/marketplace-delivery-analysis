@@ -1,6 +1,6 @@
--- Layout was AI-drafted from M-38 (Claude's example on different data; names filled in by me).
 -- Grain: input = one row per item; output = one row per group of orders.
 -- Expected: total 95,195 (96,470 delivered minus 1,275 multi-seller, D-15); n_late adds to 6,521; n_same_clock, n_before_approved and n_gap_over_46 are at most n in every row. Result and reading: D-24 and M-40 (the n_gap_over_46 zeros in b, c and d are by construction, since 46 is the largest gap among them).
+-- Layout was AI-drafted from M-38 (Claude's example on different data; names filled in by me).
 WITH l AS (
     SELECT  i.order_id,
             MIN(i.shipping_limit_date) AS due,
