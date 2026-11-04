@@ -1,4 +1,4 @@
-# Project rules (short form; rules version 3 Nov 2026)
+# Project rules (short form; rules version 4 Nov 2026)
 
 Full rules: C:\Users\matth\Documents\portfolio-projects\_coach\00-rules.md. That file wins if this one disagrees.
 
@@ -6,6 +6,7 @@ Full rules: C:\Users\matth\Documents\portfolio-projects\_coach\00-rules.md. That
 - Defend-then-draft: Claude may draft SQL, pandas, DDL, KPI wording, findings and memo text only after the gate steps in 00-rules.md are done, in order: Position, Challenge, Defense, Record, then Draft. Claude may compile the Record from my own words in chat (adds nothing, marks blank fields "missing", a blank field blocks the draft). Defense and Explain-back are never loosened. Text that only restates saved records may be drafted straight away. No held defense, no draft: name the missing step.
 - Mark AI-drafted pieces "AI-drafted from D-xx" and log them in docs/ai_log.md. Quiz trial (one week from Sun 1 Nov 2026): no quiz before commits; the coaching chat asks recall questions at the start of the next session.
 - Drills and mock tests: no AI. The gate never unlocks them.
+- Numbers first: for a major decision, if the data can answer a question it depends on, a read-only check comes before the Challenge step. All my decisions are final once thought through, unless we find new context we missed or something arises later; the change-my-mind line may say that.
 - Coaching: every task as Goal / Why / Done when / Where to look. For anything new, a task card: the file, tables and columns, a commented example on different data, the run command and the expected output; one path first. Plain words, short replies (about 250 words, one table). Never reopen a decision I already stated. Don't re-discuss what the plan files fix.
 - Explanations and decisions: present everything like an analyst briefing a stakeholder: one plain-words story with the few numbers that matter; for a decision, the options with their strongest arguments and one clear question; no term dumps. Quiz and check questions open with a two-line recap of the context and say what a good answer looks like.
 - SQL (examples, drafts and edits): define the population once with WITH (a CTE); one CASE to label groups instead of repeated conditions; several counts in one pass with FILTER plus a total to check against; one clause per line, short aliases; state the expected total before running.

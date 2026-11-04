@@ -30,6 +30,7 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **D-21** By-state table by customer state: all 27 states shown with the order count beside every rate, sorted by late orders; states under 100 delivered orders (RR, AP, AC) marked small; none under 30; final.
 - **D-22** Late orders pile up in SP (1,820 late, 27.85% of late orders, rate 4.49%) and RJ (1,495, 22.88%, rate 12.11%); the table shows where, not why; delivered orders only; framing and recommendations are not part of Step 5; final.
 - **D-23** Category table: an order counts in every category it contains (option A); the rows overlap (97,268 order-category pairs against 96,470 orders); the 780 mixed orders are late less often (2.18% against 6.81%); final.
+- **D-24** Seller late: the calendar day leads (the D-07 day rule) and the exact-time count is shown beside it (option C); the deadline hour equals the approval hour on 78.8% of items; 112 deadlines before approval and 14 more than 46 days after are flagged limits; provisional.
 
 ## Minor decisions (M)
 - **M-01** K4 is grouped by purchase month.
@@ -69,3 +70,6 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-35** Category key = English label (73 names, 73 distinct labels); no category = "Uncategorised"; `sql/18_multi_category_size.sql`.
 - **M-36** Category table columns: orders containing the category, late orders, late rate, share of all late orders (denominator 6,534), mark; sorted by late orders; shares add to about 100.26%; `sql/20_late_by_category.sql`.
 - **M-37** Categories under 100 delivered orders are marked small (22 of 74); all stay in the table.
+- **M-38** Check before choosing for the `shipping_limit_date` split: `sql/21` and `sql/22`, and decide after seeing the numbers.
+- **M-39** No rule is needed for orders with different `shipping_limit_date`: all 336 have several sellers; `sql/21` returns 0 rows for one-seller orders.
+- **M-40** Odd deadlines (D-24): the 126 orders with a deadline before the approval (112) or more than 46 days after it (14) stay in the split and are stated as a limit (0.13% of 95,195); no extra pile.
