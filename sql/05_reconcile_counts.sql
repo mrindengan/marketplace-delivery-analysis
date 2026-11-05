@@ -1,3 +1,5 @@
+-- Grain: one row per table (9 rows): raw row count next to core row count.
+-- AI line: Grain comment AI-drafted from this file's own code (sweep, 5 Nov 2026); comment only, no query changed.
 SELECT 'orders' AS tbl,
         (SELECT COUNT(*) FROM raw.orders)  AS raw_rows,
         (SELECT COUNT(*) FROM core.orders) AS core_rows

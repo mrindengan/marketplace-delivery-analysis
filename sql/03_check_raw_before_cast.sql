@@ -1,3 +1,5 @@
+-- Grain: 11 separate checks on raw tables; input is one row per CSV line, output is one summary row per check (check 2: one row per table).
+-- AI line: Grain comment AI-drafted from this file's own code (sweep, 5 Nov 2026); comment only, no query changed.
 -- 1. Missing values: NULL (no value) vs '' (empty text)
 SELECT
     COUNT(*) AS all_rows,

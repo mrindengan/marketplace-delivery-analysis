@@ -1,3 +1,4 @@
+-- Grain: one row; one hard-coded pair of points (lat, lng) to one distance in km.
 -- One row, two points to km.
 -- AI-drafted from D-15 (standard great-circle formula).
 SELECT  2 * 6371 * ASIN(SQRT(                      -- 6371 = Earth's radius in km

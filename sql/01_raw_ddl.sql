@@ -1,3 +1,5 @@
+-- Grain: no rows; creates 9 empty raw tables, one per CSV, every column text.
+-- AI line: Grain comment AI-drafted from this file's own code (sweep, 5 Nov 2026); comment only, no query changed.
 -- Raw layer: every column is text, no keys yet.
 CREATE SCHEMA IF NOT EXISTS raw;
 

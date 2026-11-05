@@ -1,3 +1,5 @@
+-- Grain: builds the 9 core tables, one row per raw row, with these keys: orders order_id; order_items order_id + order_item_id; customers customer_id; sellers seller_id; reviews review_id + order_id; products product_id; category_translation product_category_name; payments order_id + payment_sequential; geolocation none.
+-- AI line: Grain comment AI-drafted from this file's own code (sweep, 5 Nov 2026); comment only, no query changed.
 -- Table 1: orders
 -- BLOCK 1: make a place to put the tables
 CREATE SCHEMA IF NOT EXISTS core;
