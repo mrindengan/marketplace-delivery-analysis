@@ -31,6 +31,9 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **D-22** Late orders pile up in SP (1,820 late, 27.85% of late orders, rate 4.49%) and RJ (1,495, 22.88%, rate 12.11%); the table shows where, not why; delivered orders only; framing and recommendations are not part of Step 5; final.
 - **D-23** Category table: an order counts in every category it contains (option A); the rows overlap (97,268 order-category pairs against 96,470 orders); the 780 mixed orders are late less often (2.18% against 6.81%); final.
 - **D-24** Seller late: the calendar day leads (the D-07 day rule) and the exact-time count is shown beside it (option C); the deadline hour equals the approval hour on 78.8% of items; 112 deadlines before approval and 14 more than 46 days after are flagged limits; provisional.
+- **D-25** The D-09 test (top 10 at 30 against 20 and 50) is decided by the late-rate list; the late-orders list is shown beside it and does not decide; six lists; the rule is fixed before the numbers; a fail opens a new D-09 entry; provisional.
+- **D-26** D-09 stability test around 50 (compare the list at 50 with 40 and 70) and the counting rule: only names that still qualify count as changed; applied to the first test too (5 of 11 at 20 = fail, 0 of 4 at 50 = pass); D-25's count-all result stays; provisional.
+- **D-27** D-09 stays at 30: the late-rate top 10 fails the stability test at 30 (5 of 11 at 20) and at 50 (4 of 10 at 40), so no gain from 50; every rate is shown with its order count and late-order count; memo states the limit; provisional.
 
 ## Minor decisions (M)
 - **M-01** K4 is grouped by purchase month.
@@ -73,3 +76,7 @@ One line per decision, for quick lookup. AI-drafted from `docs/decisions.md` (de
 - **M-38** Check before choosing for the `shipping_limit_date` split: `sql/21` and `sql/22`, and decide after seeing the numbers.
 - **M-39** No rule is needed for orders with different `shipping_limit_date`: all 336 have several sellers; `sql/21` returns 0 rows for one-seller orders.
 - **M-40** Odd deadlines (D-24): the 126 orders with a deadline before the approval (112) or more than 46 days after it (14) stay in the split and are stated as a limit (0.13% of 95,195); no extra pile.
+- **M-42** Seller scoreboard settings: a "change" in the D-09 test = a seller of the top 10 at 30 missing from the top 10 at 20 or 50 (pass = 3 or fewer); ties: see M-43; columns and layout of the table; `sql/kpi_03_seller_late_rate.sql`. (M-41 is kept for the shared views.)
+- **M-43** Seller ranking ties (replaces M-42(b)): equal late rate and equal delivered orders share a place (`RANK`, no `seller_id` in the sort); the list can show more than 10 names; sort on the exact ratio, not the rounded one; tie seen at place 10 at minimum 30 (7 late of 34).
+- **M-44** Late-orders list: late orders first, then late rate; equal on both share a place (as M-43).
+- **M-45** ERD drawn at Step 9 as a Mermaid diagram in the README (9 core tables, keys, 7 foreign keys); Power BI relationship detection checked at Step 6.
