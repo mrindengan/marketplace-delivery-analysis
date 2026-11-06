@@ -1,22 +1,10 @@
 -- Grain: input = one row per seller per minimum (CTE top); output = one row per other minimum (40 and 70).
 -- Expected: n_in_ref is the same on both rows (the list at 50, 10 or more, ties included). Fails if the two rows differ. Counting rule (D-26): read n_missing_qualify against 3 (D-09), only after that.
--- AI line: AI-drafted from D-26: a copy of sql/25 with the minimums 40, 50 and 70 and the reference list at 50; the counting columns are my own edit from sql/25.
-WITH p AS (
-    SELECT  o.order_id,
-            MIN(i.seller_id) AS seller_id,
-            BOOL_OR(o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date) AS is_late
-    FROM core.orders AS o
-    JOIN core.order_items AS i ON i.order_id = o.order_id
-    WHERE o.order_status = 'delivered'
-        AND o.order_delivered_customer_date IS NOT NULL
-    GROUP BY o.order_id
-    HAVING COUNT(DISTINCT i.seller_id) = 1
-),
-s AS (
+WITH s AS (
     SELECT  seller_id,
         COUNT(*) AS n_orders,
         COUNT(*) FILTER (WHERE is_late) AS n_late
-    FROM p
+    FROM core.v_one_seller
     GROUP BY seller_id
 ),
 m(min_n) AS (VALUES (40), (50), (70)),

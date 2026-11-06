@@ -1,22 +1,10 @@
 -- Grain: input = one row per seller per minimum (CTE top); output = one row per other minimum (20 and 50).
 -- Expected: n_in_ref is the same on both rows (the list at 30) and at least 10. Fails if the two rows differ. n_missing is read against 3 (D-09) only after that.
--- AI line: AI-drafted from D-25 and M-43: this file's layout and the joined WITH chain (p, s, m and r are copied from sql/24); top, ref and the final SELECT are my own text from 5 Nov.; Copy of sql/25 with the sort changed to late orders, then rate (my edit)
-WITH p AS (
-    SELECT  o.order_id,
-            MIN(i.seller_id) AS seller_id,
-            BOOL_OR(o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date) AS is_late
-    FROM core.orders AS o
-    JOIN core.order_items AS i ON i.order_id = o.order_id
-    WHERE o.order_status = 'delivered'
-        AND o.order_delivered_customer_date IS NOT NULL
-    GROUP BY o.order_id
-    HAVING COUNT(DISTINCT i.seller_id) = 1
-),
-s AS (
+WITH s AS (
     SELECT  seller_id,
         COUNT(*) AS n_orders,
         COUNT(*) FILTER (WHERE is_late) AS n_late
-    FROM p
+    FROM core.v_one_seller
     GROUP BY seller_id
 ),
 m(min_n) AS (VALUES (20), (30), (50)),
