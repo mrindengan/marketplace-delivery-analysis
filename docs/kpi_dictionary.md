@@ -1,6 +1,6 @@
 # KPI dictionary: late deliveries (Olist)
 
-**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files (derived text, AI-drafted, adds nothing new).* K1 to K4 and K6 to K10 hold SQL values; K5 holds the notebook value until Task 6 of Step 5.
+**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files and on 6 Nov 2026 (K5, from `sql/kpi_03` and M-42; derived text, AI-drafted, adds nothing new).* K1 to K10 hold SQL values (K5 since 6 Nov 2026); marking the incomplete last months of K4 is still open.
 
 ## Base populations
 
@@ -57,9 +57,9 @@ Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 ## K5 Seller late rate
 - **Grain:** one seller. **Numerator:** the seller's K1 late orders. **Denominator:** the seller's delivered orders, counting **single-seller orders only** (D-06).
 - **Ranked only with at least 30 such orders** (D-09). Smaller sellers still count in K2 and in the region and category results.
-- **Values (notebook, check 6):** 615 sellers ranked at 30 (to recompute in SQL in Task 6 of Step 5).
-- **Seller-late split (D-24, M-38 to M-40):** a late single-seller order is split into "seller late" (carrier hand-over day after the deadline day; the exact-time count is shown beside it) and "late after hand-over" (a stage, not a fault); an order with no carrier date is "cannot split". Of the 6,521 late single-seller orders, 1,459 (22.4%) are seller late by calendar day and 1,812 (27.8%) by exact time (`sql/22`). The 126 orders with an odd deadline stay in and are stated as a limit (M-40). Values per seller: Task 6 of Step 5.
-- **Step 5 test:** reconsider 30 if more than 3 of the top-10 sellers change at thresholds 20 or 50.
+- **Values (`sql/kpi_03`, run 6 Nov):** 615 sellers ranked at 30, holding 79,176 delivered single-seller orders and 5,436 late orders, which is 83.2% of the 6,534 late orders. The per-seller shares add to about 83%, not 100%, because sellers under 30 orders and multi-seller orders are not ranked (M-42(c)). Equal rate and equal orders share a place (M-43); every rate is shown with its order count and late-order count (D-27).
+- **Seller-late split (D-24, M-38 to M-40):** a late single-seller order is split into "seller late" (carrier hand-over day after the deadline day; the exact-time count is shown beside it) and "late after hand-over" (a stage, not a fault); an order with no carrier date is "cannot split". Of the 6,521 late single-seller orders, 1,459 (22.4%) are seller late by calendar day and 1,812 (27.8%) by exact time (`sql/22`). The 126 orders with an odd deadline stay in and are stated as a limit (M-40). Values per seller are the scoreboard in `sql/kpi_03`. Over the 5,436 late orders of the ranked sellers: 1,117 (20.5%) are seller late by calendar day, 1,420 (26.1%) by exact time, 4,319 (79.5%) late after hand-over and 0 cannot be split (the one late order with no carrier date belongs to a seller under 30 orders). The 4 single-seller orders delivered before the carrier hand-over stay in as on-time orders (M-46).
+- **Step 5 test:** reconsider 30 if more than 3 of the top-10 sellers change at thresholds 20 or 50. **Result (D-27):** the late-rate top 10 fails the stability test at 30 (5 of 11 at 20) and at 50 (4 of 10 at 40), so there is no gain from 50 and 30 stays.
 - **Source:** D-06, D-07, D-08, D-09.
 
 ## K6 Delivery time
@@ -97,9 +97,10 @@ Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 ### What the review score cannot tell (applies to K8 to K10)
 The score shows how dissatisfaction relates to lateness, not why a customer was unhappy. Review text was not analysed (D-04), and other factors such as the product or category also affect scores. This limit also goes in the README Limitations section (Step 9). Effect bounds of the conflicting-review rule: under 0.01 stars on K8; up to about 0.12 stars on the late group in K10, only if all 202 orders were late.
 
-## Resolved since Step 2 (updated 5 Nov 2026)
+## Resolved since Step 2 (updated 6 Nov 2026)
 - **Breakdowns by region:** by customer state (D-21, D-22, `sql/17`); by straight-line distance between seller and customer (D-15 to D-20, M-33).
 - **Breakdowns by category:** an order counts in every category it contains (D-23, M-35 to M-37, `sql/20`); products with no category form the group "Uncategorised" (D-14).
 - **Step 4 flags:** the 1 order delivered on its purchase day is kept (M-23); reviews written before delivery are kept and K10 is reported two ways (D-13).
+- **Seller scoreboard (K5):** shared views `core.v_delivered` and `core.v_one_seller` (M-41); the 23 orders delivered before the carrier hand-over stay in (M-46); the table is `sql/kpi_03` (M-42, M-43).
 - **`shipping_limit_date`:** the seller-late split is defined in D-24 (see K5); no rule is needed for multi-item orders (M-39); odd deadlines stay as a limit (M-40).
 - **The 814 review rows that share a `review_id`:** one customer's review on several of that customer's orders, with the same score; kept (M-27).

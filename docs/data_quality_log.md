@@ -1,10 +1,10 @@
 # Data quality log
 
-AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim); updated on 5 Nov 2026 from D-24 and M-38 to M-40 and `sql/21` to `sql/23` (derived text). Source: psql queries on the `core` tables, typed 2026-10-30 and 2026-10-31 and saved in `sql/06_data_quality_checks.sql`. Each entry has the issue, the count, the decision and the KPI impact. The decisions are in `docs/decisions.md`.
+AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim); updated on 5 Nov 2026 from D-24 and M-38 to M-40 and `sql/21` to `sql/23` and on 6 Nov 2026 from M-46 and `sql/29` (derived text). Source: psql queries on the `core` tables, typed 2026-10-30 and 2026-10-31 and saved in `sql/06_data_quality_checks.sql`. Each entry has the issue, the count, the decision and the KPI impact. The decisions are in `docs/decisions.md`.
 
 | Issue | Count | Decision | KPI impact |
 |---|---|---|---|
-| Delivered to the customer before the carrier hand-over (gap 00:23:18 to 16 days 02:18:29) | 23 of 99,441 orders, all `delivered` | Keep all orders; one flag for this date pair; a KPI that uses these two columns excludes only the flagged orders; a missing date is not a conflict (D-12) | No KPI K1 to K10 uses the carrier date. The seller-late split (D-24) does; how these 23 fall in it is checked in Task 6 of Step 5. |
+| Delivered to the customer before the carrier hand-over (gap 00:23:18 to 16 days 02:18:29) | 23 of 99,441 orders, all `delivered` | Keep all orders; one flag for this date pair; a KPI that uses these two columns excludes only the flagged orders; a missing date is not a conflict (D-12) | No KPI K1 to K10 uses the carrier date. The seller-late split (D-24) does. Checked on 6 Nov (M-46, `sql/29`): 4 of the 23 have one seller, none is late and none sits in a ranked seller, so none falls in the split; they stay in the seller counts as on-time orders (at most 4 orders, a stated limit). |
 | Carrier hand-over before approval (gap 00:00:21 to 171 days 05:15:22) | 1,359 orders (1,350 `delivered`, 9 `shipped`) | Same rule, with its own flag for this date pair (D-12) | No KPI K1 to K10 uses the approval date. The K4 snapshot takes the latest of the four event columns; not yet checked against these orders. |
 | Approval before purchase | 0 | Nothing to decide | None |
 | Delivered to the customer before purchase | 0 | Nothing to decide | None |
