@@ -1,5 +1,5 @@
--- Grain: input = one row per delivered one-seller order (core.v_one_seller); output = one row per ranked seller (at least 30 orders, M-42(c)), then one check row of totals.
--- Expected: 615 sellers; 79,176 orders; 5,436 late of 6,534 (83.2%); the split columns add up to the late orders (split_gap 0); each split total stays under its D-24 bound (seller_late_day 1,459; seller_late_clock 1,812; after_handover 5,061; cannot_split 1).
+-- Grain: input = one row per delivered one-seller order (core.v_one_seller); output = one row per ranked seller (at least 30 orders, M-42(c)), then one check row of totals, then the contribution list (one row per ranked seller, M-48) and its check row.
+-- Expected: 615 sellers; 79,176 orders; 5,436 late of 6,534 (83.2%); the split columns add up to the late orders (split_gap 0); each split total stays under its D-24 bound (seller_late_day 1,459; seller_late_clock 1,812; after_handover 5,061; cannot_split 1). Contribution list (M-51): the same 615 sellers; running_share_pct ends at 83.20 (5,436 of 6,534), not 100, because sellers under 30 orders are not listed; its check row gives n_listed 615, total_late 5,436, l_complete 33. Fails if n_listed or total_late differ from the scoreboard check row, or if the last running share is not 83.20.
 -- sb is a temporary table: it lives until psql is closed and holds the finished scoreboard, so the table and the check row below read the same result.
 DROP TABLE IF EXISTS pg_temp.sb;
 CREATE TEMP TABLE sb AS
@@ -81,4 +81,33 @@ SELECT  COUNT(*) AS n_ranked,
         SUM(after_handover) AS total_after_handover,
         SUM(cannot_split) AS total_cannot_split,
         SUM(n_late) - SUM(seller_late_day) - SUM(after_handover) - SUM(cannot_split) AS split_gap
+FROM sb;
+
+-- Contribution list (M-48, M-51): one row per ranked seller, most late orders first, then higher late rate; equal ones share a place (M-44).
+-- A seller's contribution is its late-order count (volume x rate). Sellers under 30 orders are not on the list (D-09), so the running share ends at 83.20 and not 100; their 1,085 late orders are counted in M-47.
+-- running_share_pct adds the late orders from place 1 down to this row (named ROWS frame) and divides by all 6,534 late orders.
+-- complete = true when n_late > 29: a seller under 30 orders cannot have more than 29 late orders, so no unlisted seller can sit above a complete row (M-50). Expected: 33 such rows.
+WITH l AS (
+    SELECT  seller_id,
+            n_orders,
+            n_late,
+            all_late,
+            RANK() OVER (ORDER BY n_late DESC, n_late::numeric / n_orders DESC) AS cpos
+    FROM sb
+)
+SELECT  cpos,
+        seller_id,
+        n_orders,
+        n_late,
+        ROUND(100.0 * n_late / n_orders, 2) AS late_pct,
+        ROUND(100.0 * n_late / all_late, 2) AS share_late_pct,
+        ROUND(100.0 * SUM(n_late) OVER (ORDER BY cpos, seller_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) / all_late, 2) AS running_share_pct,
+        n_late > 29 AS complete
+FROM l
+ORDER BY cpos, seller_id;
+
+-- Check row for the list: n_listed and total_late must equal the scoreboard check row (615 and 5,436); l_complete is L of M-50 (33).
+SELECT  COUNT(*) AS n_listed,
+        SUM(n_late) AS total_late,
+        COUNT(*) FILTER (WHERE n_late > 29) AS l_complete
 FROM sb;
