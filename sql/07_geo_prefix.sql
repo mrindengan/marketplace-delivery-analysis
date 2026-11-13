@@ -1,4 +1,5 @@
 -- Grain: one row per zip prefix.
+-- Expected: 19,015 rows, one per prefix (D-16).
 CREATE OR REPLACE VIEW core.geo_prefix AS
 SELECT  geolocation_zip_code_prefix,
         AVG(geolocation_lat) AS avg_lat,
@@ -10,6 +11,7 @@ FROM core.geolocation
 GROUP BY geolocation_zip_code_prefix;
 
 -- Grain: one row per spread group.
+-- Expected: the groups add to 19,015 areas and 1,000,163 pings; groups c and d together are 313 areas, d alone 58 (D-16, run 1 Nov 2026).
 SELECT  CASE WHEN GREATEST(lat_spread, long_spread) <= 0.1 THEN 'a: up to 0.1'
             WHEN GREATEST(lat_spread, long_spread) <= 1 THEN 'b: 0.1 to 1'
             WHEN GREATEST(lat_spread, long_spread) <= 10 THEN 'c: 1 to 10'
@@ -53,6 +55,7 @@ FROM d
 GROUP BY geolocation_zip_code_prefix;
 
 -- Grain: one row per agreement group.
+-- Expected: 18,877 areas at 80 or more, 68 at 50 to 80, 70 under 50 (138 weak, 1,076 rows); the groups add to 19,015 (D-16, run 1 Nov 2026).
 SELECT  CASE WHEN near_pct >= 80 THEN 'a: 80 or more'
             WHEN near_pct >= 50 THEN 'b: 50 to 80'
             ELSE 'c: under 50'

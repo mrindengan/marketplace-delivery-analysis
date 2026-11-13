@@ -1,6 +1,6 @@
 # KPI dictionary: late deliveries (Olist)
 
-**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files and on 6 Nov 2026 (K5, from `sql/kpi_03` and M-42; derived text, AI-drafted, adds nothing new).* K1 to K10 hold SQL values (K5 since 6 Nov 2026); marking the incomplete last months of K4 is still open.
+**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files on 6 Nov 2026 (K5, from `sql/kpi_03` and M-42) and on 13 Nov 2026 (K4 snapshot check and the flag on the last two months, from M-54 and M-55); derived text, AI-drafted, adds nothing new.* K1 to K10 hold SQL values (K5 since 6 Nov 2026); the last two months of K4 are flagged insignificant (M-55, 13 Nov 2026).
 
 ## Base populations
 
@@ -47,12 +47,12 @@ Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 
 ## K4 G2: overdue undelivered share
 - **Numerator:** overdue undelivered orders. **Denominator:** all orders. **Grouped by:** purchase month (M-01).
-- **Snapshot:** 2018-10-17 17:30:18, the latest of the four event columns (purchase, approved, carrier hand-over, customer delivery). The promised date is left out because it points to the future.
+- **Snapshot:** 2018-10-17 17:30:18, the latest of the four event columns (purchase, approved, carrier hand-over, customer delivery). The promised date is left out because it points to the future. **Checked 13 Nov 2026 (M-54):** the purchase column sets it (the order has no other dates); the other three columns end on 3 Sept (approval), 11 Sept (carrier) and 17 Oct 13:22:46 (delivery), so no date-conflict order sets the snapshot.
 - **Includes** every status, including the 8 orders with status `delivered` but no delivered date.
 - **Warning rule:** if K2 falls while K4 rises in the same month, the improvement is not counted.
-- **Trap:** the last 1 to 2 months before the snapshot may show a falsely low K4 (orders not yet due). Mark them incomplete.
-- **Value overall (`sql/kpi_02`, 1 Nov):** 2,961 of 99,441, about 2.98%. Marking the incomplete last months is still open (Step 5 queue).
-- **Source:** D-08, M-01.
+- **Last months (checked 13 Nov 2026, M-55):** September 2018 has 16 orders (15 overdue, 93.75%) and October 2018 has 4 (1 overdue, 25.00%), 20 in all. Both are flagged insignificant and kept in; reason (my reading, not confirmed by the data): they are the end of the snapshot, the records end there, and the number of orders is tiny. August 2018 (6,512 orders, 2.47%) is not flagged.
+- **Value overall (`sql/kpi_02`, 1 Nov):** 2,961 of 99,441, about 2.98%. The overall value does not change with the flag (M-55).
+- **Source:** D-08, M-01, M-54, M-55.
 
 ## K5 Seller late rate
 - **Grain:** one seller. **Numerator:** the seller's K1 late orders. **Denominator:** the seller's delivered orders, counting **single-seller orders only** (D-06).

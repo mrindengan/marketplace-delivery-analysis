@@ -1,14 +1,12 @@
--- Grain: one row per order. Population: delivered orders with a delivered date.
--- Expected: 96,470 orders, 6,534 late, 89,936 on time, 7,826 late by exact timestamp, 6.77% (run 1 Nov).
+-- Grain: one row per order. Population: delivered orders with a delivered date (read from core.v_delivered).
+-- Expected: 96,470 orders, 6,534 late, 89,936 on time, 7,826 late by exact timestamp, 6.77% (run 14 Nov 2026 on core.v_delivered, M-59).
 WITH base AS (
     SELECT  order_id, 
             order_delivered_customer_date, 
             order_estimated_delivery_date, 
             order_delivered_customer_date::date AS delivered_day, 
             order_estimated_delivery_date::date AS estimated_day
-    FROM core.orders
-    WHERE   order_status = 'delivered' 
-            AND order_delivered_customer_date IS NOT NULL
+    FROM core.v_delivered
 )
 SELECT  COUNT(*) AS total, 
         COUNT(*) FILTER (WHERE delivered_day > estimated_day) AS late, 
@@ -17,16 +15,14 @@ SELECT  COUNT(*) AS total,
         ROUND(100.0 * COUNT(*) FILTER (WHERE delivered_day > estimated_day) / COUNT(*), 2) AS late_pct
 FROM base;
 
--- Grain: one row per purchase month. Population: delivered orders with a delivered date.
--- Expected: the rows add to 96,470 orders and 6,534 late (run 1 Nov).
+-- Grain: one row per purchase month. Population: delivered orders with a delivered date (read from core.v_delivered).
+-- Expected: the rows add to 96,470 orders and 6,534 late (run 14 Nov 2026 on core.v_delivered, M-59).
 WITH base AS (
     SELECT  order_id,
             order_purchase_timestamp,
             order_delivered_customer_date::date AS delivered_day,
             order_estimated_delivery_date::date AS estimated_day
-    FROM core.orders
-    WHERE   order_status = 'delivered'
-            AND order_delivered_customer_date IS NOT NULL
+    FROM core.v_delivered
 )
 SELECT  DATE_TRUNC('month', order_purchase_timestamp)::date AS month,
         COUNT(*) AS total,

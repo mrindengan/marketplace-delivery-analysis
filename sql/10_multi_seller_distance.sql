@@ -1,4 +1,5 @@
 -- Grain: one row per (multi-seller delivered order, seller).
+-- Expected: 1,275 multi-seller orders in multi, before the near_pct filter (D-15).
 -- Population and joins AI-drafted from D-15 (scaffold); formula from sql/09.
 CREATE OR REPLACE VIEW core.multi_seller_km AS
 WITH os AS (                                   -- one row per order and seller
@@ -28,6 +29,7 @@ WHERE   ga.near_pct >= 80
   AND   gc.near_pct >= 80;
 
 -- Grain: summary of multi-seller orders and sellers
+-- Expected: orders = 1,262, median_gap about 111 km, p90_gap about 488 km, max_gap about 2,337 km (M-30).
 -- Shape adapted from Claude's price-gap example, 1 Nov 2026
 WITH per_order AS (
     SELECT  order_id,

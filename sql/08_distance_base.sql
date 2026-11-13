@@ -1,4 +1,5 @@
 -- Grain: one row per delivered order.
+-- Expected: total 96,470 = one_seller 95,195 + multi_seller 1,275; no_items 0 (D-15, M-57).
 WITH per_order AS (
     SELECT  o.order_id,
             COUNT(DISTINCT i.seller_id) AS n_sellers
@@ -14,6 +15,7 @@ SELECT  COUNT(*) AS total,
 FROM per_order;
 
 -- Grain: one row per delivered one-seller order.
+-- Expected: orders = 95,195 (D-15).
 WITH one_seller AS (
     SELECT  o.order_id,
             o.customer_id,
@@ -38,6 +40,7 @@ LEFT JOIN core.geo_prefix AS ga ON ga.geolocation_zip_code_prefix = s.seller_zip
 LEFT JOIN core.geo_prefix AS gc ON gc.geolocation_zip_code_prefix = c.customer_zip_code_prefix;
 
 -- Grain: one row per delivered one-seller order.
+-- Expected: orders = 95,195 (D-15).
 WITH one_seller AS (
     SELECT  o.order_id,
             o.customer_id,
@@ -61,6 +64,7 @@ LEFT JOIN core.geo_agree  AS ga ON ga.geolocation_zip_code_prefix = s.seller_zip
 LEFT JOIN core.geo_agree  AS gc ON gc.geolocation_zip_code_prefix = c.customer_zip_code_prefix;
 
 -- Grain: one row per delivered one-seller order.
+-- Expected: orders = 95,195 (D-15).
 WITH one_seller AS (
     SELECT  o.order_id,
             o.customer_id,
@@ -87,6 +91,7 @@ LEFT JOIN core.geo_agree  AS ga ON ga.geolocation_zip_code_prefix = s.seller_zip
 LEFT JOIN core.geo_agree  AS gc ON gc.geolocation_zip_code_prefix = c.customer_zip_code_prefix;
 
 -- Grain: one row per customer_state.
+-- Expected: orders add to 95,195 and all_left_out = 698 (D-16).
 WITH one_seller AS (
   SELECT  o.order_id, o.customer_id, MIN(l.seller_id) AS seller_id
   FROM    core.orders AS o
@@ -115,6 +120,7 @@ GROUP BY customer_state
 ORDER BY left_out_pct DESC;
 
 -- Grain: summary of delivered one-seller orders whose customer state is DF.
+-- Expected: orders = 2,056, left_out = 171, customer_no_point = 159 (M-29).
 -- AI-drafted from the DF check record (minor, proposed), 1 Nov 2026.
 WITH one_seller AS (
     SELECT  o.order_id,

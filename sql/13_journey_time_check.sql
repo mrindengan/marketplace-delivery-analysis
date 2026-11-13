@@ -1,4 +1,5 @@
 -- Grain: input = one row per delivered order; output = one row per group.
+-- Expected: total 96,470 = a 23 + b 1,350 + others 95,097; median_journey -2, 6 and 7 days; one delivered order has no carrier date, so no journey time (M-32).
 -- Scaffold AI-drafted from M-31; I filled in the names.
 WITH base AS ( -- expected: 96,470
     SELECT  o.order_id,

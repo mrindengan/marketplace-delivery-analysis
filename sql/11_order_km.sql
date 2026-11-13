@@ -1,4 +1,5 @@
 -- Grain: one row per delivered one-seller order.
+-- Expected: 95,195 one-seller orders before the filters; the view holds 94,496 orders (95,195 - 698 - 1; D-16, D-18), maximum km 3,398.49.
 -- AI-drafted from D-15 and copied from sql/10.
 CREATE OR REPLACE VIEW core.order_km AS
 WITH os AS (                                   -- one row per order and seller
