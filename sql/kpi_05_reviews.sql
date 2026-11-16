@@ -1,11 +1,11 @@
 -- Layout AI-drafted from M-05 to M-08 (Claude's example on different data); I filled in the names.
 -- Grain: input = one row per order; output = one row.
 -- Expected: 96,470 orders.
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH base AS (
     SELECT  order_id, 
             order_delivered_customer_date::date > order_estimated_delivery_date::date AS is_late
-    FROM core.orders
-    WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL
+    FROM core.v_delivered
 ),
 rev AS (
     SELECT  order_id,
@@ -44,8 +44,7 @@ WITH base AS (
     SELECT  order_id, 
             order_delivered_customer_date::date > order_estimated_delivery_date::date AS is_late,
             order_delivered_customer_date::date AS delivered_day
-    FROM core.orders
-    WHERE order_status = 'delivered' AND order_delivered_customer_date IS NOT NULL
+    FROM core.v_delivered
 ),
 rev AS (
     SELECT  r.order_id,

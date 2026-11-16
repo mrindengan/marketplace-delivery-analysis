@@ -1,13 +1,13 @@
 -- Grain: input = one row per delivered order; output = one row per group.
 -- Expected: total 96,470 = a 23 + b 1,350 + others 95,097; median_journey -2, 6 and 7 days; one delivered order has no carrier date, so no journey time (M-32).
 -- Scaffold AI-drafted from M-31; I filled in the names.
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH base AS ( -- expected: 96,470
     SELECT  o.order_id,
             o.order_delivered_customer_date,
             o.order_delivered_carrier_date,
             o.order_approved_at
-    FROM core.orders AS o
-    WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
+    FROM core.v_delivered AS o
 ),
 labelled AS (
     SELECT  b.*,

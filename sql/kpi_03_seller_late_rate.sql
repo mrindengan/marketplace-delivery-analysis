@@ -40,7 +40,7 @@ r AS (
     SELECT  s.seller_id,
             s.n_orders,
             n_late,
-            ROUND(100.0 * s.n_late / s.n_orders, 3) AS late_pct,
+            ROUND(100.0 * s.n_late / s.n_orders, 2) AS late_pct,
             ROUND(100.0 * s.n_late / a.all_late, 2) AS share_late_pct,
             s.seller_late_day,
             s.seller_late_clock,

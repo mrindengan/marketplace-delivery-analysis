@@ -1,15 +1,15 @@
 -- Grain: one row per (multi-seller delivered order, seller).
 -- Expected: 1,275 multi-seller orders in multi, before the near_pct filter (D-15).
 -- Population and joins AI-drafted from D-15 (scaffold); formula from sql/09.
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 CREATE OR REPLACE VIEW core.multi_seller_km AS
 WITH os AS (                                   -- one row per order and seller
-    SELECT  o.order_id, o.customer_id, i.seller_id,
+    SELECT  o.order_id, oc.customer_id, i.seller_id,
             COUNT(*) OVER (PARTITION BY o.order_id) AS n_sellers   -- sellers in this order
-    FROM    core.orders AS o
+    FROM    core.v_delivered AS o
+    JOIN    core.orders AS oc ON oc.order_id = o.order_id
     JOIN    (SELECT DISTINCT order_id, seller_id FROM core.order_items) AS i
             ON i.order_id = o.order_id
-    WHERE   o.order_status = 'delivered'
-      AND   o.order_delivered_customer_date IS NOT NULL
 ),
 multi AS (SELECT * FROM os WHERE n_sellers > 1)     -- expected: 1,275 orders
 SELECT  m.order_id, m.seller_id,

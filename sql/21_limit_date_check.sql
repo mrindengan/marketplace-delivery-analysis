@@ -1,5 +1,6 @@
 -- Grain: input = one row per item; output = one row per group of orders.
 -- Expected: at most 336 (sql/06 check 10b, all statuses and sellers); fewer after delivered and single-seller; n_late is at most n in every row.
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH l AS (
     SELECT  i.order_id,
             MIN(i.shipping_limit_date) AS first_due,
@@ -7,9 +8,7 @@ WITH l AS (
             MAX(o.order_delivered_carrier_date) AS handed_at,
             BOOL_OR(o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date) AS is_late  -- AI-drafted from D-07 and M-38
     FROM core.order_items AS i
-    JOIN core.orders AS o ON o.order_id = i.order_id
-    WHERE o.order_status = 'delivered'
-        AND o.order_delivered_customer_date IS NOT NULL
+    JOIN core.v_delivered AS o ON o.order_id = i.order_id
     GROUP BY i.order_id
     HAVING COUNT(DISTINCT i.shipping_limit_date) > 1
         AND COUNT(DISTINCT i.seller_id) = 1

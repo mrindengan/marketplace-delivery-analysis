@@ -1,11 +1,11 @@
 -- Grain: one row per delivered order.
 -- Expected: total 96,470 = one_seller 95,195 + multi_seller 1,275; no_items 0 (D-15, M-57).
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH per_order AS (
     SELECT  o.order_id,
             COUNT(DISTINCT i.seller_id) AS n_sellers
-    FROM core.orders AS o
+    FROM core.v_delivered AS o
     LEFT JOIN core.order_items AS i ON i.order_id = o.order_id
-    WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
     GROUP BY o.order_id
 )
 SELECT  COUNT(*) AS total,
@@ -18,12 +18,12 @@ FROM per_order;
 -- Expected: orders = 95,195 (D-15).
 WITH one_seller AS (
     SELECT  o.order_id,
-            o.customer_id,
+            oc.customer_id,
             MIN(i.seller_id) AS seller_id
-    FROM core.orders AS o
+    FROM core.v_delivered AS o
     JOIN core.order_items AS i ON i.order_id = o.order_id
-    WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
-    GROUP BY o.order_id, o.customer_id
+    JOIN core.orders AS oc ON oc.order_id = o.order_id
+    GROUP BY o.order_id, oc.customer_id
     HAVING COUNT(DISTINCT i.seller_id) = 1
 )
 SELECT  COUNT(*) AS orders,
@@ -43,12 +43,12 @@ LEFT JOIN core.geo_prefix AS gc ON gc.geolocation_zip_code_prefix = c.customer_z
 -- Expected: orders = 95,195 (D-15).
 WITH one_seller AS (
     SELECT  o.order_id,
-            o.customer_id,
+            oc.customer_id,
             MIN(i.seller_id) AS seller_id
-    FROM core.orders AS o
+    FROM core.v_delivered AS o
     JOIN core.order_items AS i ON i.order_id = o.order_id
-    WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
-    GROUP BY o.order_id, o.customer_id
+    JOIN core.orders AS oc ON oc.order_id = o.order_id
+    GROUP BY o.order_id, oc.customer_id
     HAVING COUNT(DISTINCT i.seller_id) = 1
 )
 SELECT  COUNT(*) AS orders,
@@ -67,12 +67,12 @@ LEFT JOIN core.geo_agree  AS gc ON gc.geolocation_zip_code_prefix = c.customer_z
 -- Expected: orders = 95,195 (D-15).
 WITH one_seller AS (
     SELECT  o.order_id,
-            o.customer_id,
+            oc.customer_id,
             MIN(i.seller_id) AS seller_id
-    FROM core.orders AS o
+    FROM core.v_delivered AS o
     JOIN core.order_items AS i ON i.order_id = o.order_id
-    WHERE o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
-    GROUP BY o.order_id, o.customer_id
+    JOIN core.orders AS oc ON oc.order_id = o.order_id
+    GROUP BY o.order_id, oc.customer_id
     HAVING COUNT(DISTINCT i.seller_id) = 1
 )
 SELECT  COUNT(*) AS orders,
@@ -93,11 +93,11 @@ LEFT JOIN core.geo_agree  AS gc ON gc.geolocation_zip_code_prefix = c.customer_z
 -- Grain: one row per customer_state.
 -- Expected: orders add to 95,195 and all_left_out = 698 (D-16).
 WITH one_seller AS (
-  SELECT  o.order_id, o.customer_id, MIN(l.seller_id) AS seller_id
-  FROM    core.orders AS o
+  SELECT  o.order_id, oc.customer_id, MIN(l.seller_id) AS seller_id
+  FROM    core.v_delivered AS o
   JOIN    core.order_items AS l ON l.order_id = o.order_id
-  WHERE   o.order_status = 'delivered' AND o.order_delivered_customer_date IS NOT NULL
-  GROUP BY o.order_id, o.customer_id
+  JOIN    core.orders AS oc ON oc.order_id = o.order_id
+  GROUP BY o.order_id, oc.customer_id
   HAVING  COUNT(DISTINCT l.seller_id) = 1
 ),
 flagged AS (                                    -- the flag, defined once
@@ -124,13 +124,12 @@ ORDER BY left_out_pct DESC;
 -- AI-drafted from the DF check record (minor, proposed), 1 Nov 2026.
 WITH one_seller AS (
     SELECT  o.order_id,
-            o.customer_id,
+            oc.customer_id,
             MIN(i.seller_id) AS seller_id
-    FROM    core.orders AS o
+    FROM    core.v_delivered AS o
     JOIN    core.order_items AS i ON i.order_id = o.order_id
-    WHERE   o.order_status = 'delivered'
-      AND   o.order_delivered_customer_date IS NOT NULL
-    GROUP BY o.order_id, o.customer_id
+    JOIN    core.orders AS oc ON oc.order_id = o.order_id
+    GROUP BY o.order_id, oc.customer_id
     HAVING  COUNT(DISTINCT i.seller_id) = 1
 )
 SELECT  COUNT(*) AS orders,
@@ -154,13 +153,12 @@ WHERE   c.customer_state = 'DF';
 -- Structure AI-drafted from the DF check record (fill-in scaffold); blanks filled by me, 1 Nov 2026.
 WITH one_seller AS (
         SELECT  o.order_id,
-                o.customer_id,
+                oc.customer_id,
                 MIN(i.seller_id) AS seller_id
-        FROM    core.orders AS o
+        FROM    core.v_delivered AS o
         JOIN    core.order_items AS i ON i.order_id = o.order_id
-        WHERE   o.order_status = 'delivered'
-                AND o.order_delivered_customer_date IS NOT NULL
-        GROUP BY o.order_id, o.customer_id
+        JOIN    core.orders AS oc ON oc.order_id = o.order_id
+        GROUP BY o.order_id, oc.customer_id
         HAVING  COUNT(DISTINCT i.seller_id) = 1
 )
 SELECT  c.customer_zip_code_prefix,

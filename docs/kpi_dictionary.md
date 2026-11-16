@@ -1,6 +1,6 @@
 # KPI dictionary: late deliveries (Olist)
 
-**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files on 6 Nov 2026 (K5, from `sql/kpi_03` and M-42) and on 13 Nov 2026 (K4 snapshot check and the flag on the last two months, from M-54 and M-55); derived text, AI-drafted, adds nothing new.* K1 to K10 hold SQL values (K5 since 6 Nov 2026); the last two months of K4 are flagged insignificant (M-55, 13 Nov 2026).
+**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files on 6 Nov 2026 (K5, from `sql/kpi_03` and M-42) and on 13 Nov 2026 (K4 snapshot check and the flag on the last two months, from M-54 and M-55) and on 16 Nov 2026 (the conflicting-review counts and the K10 bound wording, from M-62); derived text, AI-drafted, adds nothing new.* K1 to K10 hold SQL values (K5 since 6 Nov 2026); the last two months of K4 are flagged insignificant (M-55, 13 Nov 2026).
 
 ## Base populations
 
@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Delivered orders | Orders with status `delivered` AND a delivered date (`order_delivered_customer_date`) | 96,470 | D-08; `sql/kpi_01` |
 | Overdue undelivered orders | Orders with no delivered date whose promised date is before the snapshot (2018-10-17 17:30:18) | 2,961 | D-08; `sql/kpi_02` |
-| Reviewed delivered orders | Delivered orders with a usable review: at least one review, and not a conflicting multi-review order | 95,635 (646 with no review and 189 with conflicting scores left out; `sql/kpi_05`) | M-05, M-06, M-08 |
+| Reviewed delivered orders | Delivered orders with a usable review: at least one review, and not a conflicting multi-review order | 95,635 (646 with no review and 189 with conflicting scores left out; `sql/kpi_05`; the 202 of M-06 counts every order, delivered or not, M-62) | M-05, M-06, M-08 |
 
 Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 
@@ -77,7 +77,7 @@ Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 
 ## K8 Average review score
 - **Measure:** mean of the order-level review score (1 to 5). **Grain:** one order. **Population:** reviewed delivered orders.
-- **Order-level score:** the order's score if all its reviews give the same score; orders whose reviews differ in any way are left out (202 orders).
+- **Order-level score:** the order's score if all its reviews give the same score; orders whose reviews differ in any way are left out (202 orders in all, 189 of them delivered; M-62).
 - **Exclusions:** delivered orders with no review (646, about 0.67%); conflicting multi-review orders.
 - **Value (`sql/kpi_05`, 3 Nov):** 4.158 on 95,635 orders.
 - **Source:** M-05, M-06, M-08.
@@ -95,7 +95,7 @@ Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 - **Source:** D-07, M-05 to M-08.
 
 ### What the review score cannot tell (applies to K8 to K10)
-The score shows how dissatisfaction relates to lateness, not why a customer was unhappy. Review text was not analysed (D-04), and other factors such as the product or category also affect scores. This limit also goes in the README Limitations section (Step 9). Effect bounds of the conflicting-review rule: under 0.01 stars on K8; up to about 0.12 stars on the late group in K10, only if all 202 orders were late.
+The score shows how dissatisfaction relates to lateness, not why a customer was unhappy. Review text was not analysed (D-04), and other factors such as the product or category also affect scores. This limit also goes in the README Limitations section (Step 9). Effect bounds of the conflicting-review rule: under 0.01 stars on K8; for K10, an earlier worst case of about 0.12 stars on the late group, stated as 'only if all 202 orders were late' (how it was computed is not recorded and it was not recomputed). Of the 189 delivered conflicting orders only 13 are late and 176 on time (`sql/37`, M-62), so 0.12 is a loose upper bound.
 
 ## Resolved since Step 2 (updated 6 Nov 2026)
 - **Breakdowns by region:** by customer state (D-21, D-22, `sql/17`); by straight-line distance between seller and customer (D-15 to D-20, M-33).

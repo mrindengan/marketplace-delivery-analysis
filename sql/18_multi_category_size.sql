@@ -1,16 +1,14 @@
 -- Layout was AI-drafted from D-14, D-10 and D-08
 -- Grain: input = one row per order item; output = one row per "number of categories" group.
--- Expected: 96,470 delivered orders.
--- Expected n_with_unc: at most 1,451 (D-14, all statuses)
+-- Expected: 96,470 delivered orders; n_with_unc at most 1,451 (D-14, all statuses).
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH d AS (
     SELECT  i.order_id,
             COALESCE(t.product_category_name_english, 'Uncategorised') AS cat
-    FROM core.orders AS o
+    FROM core.v_delivered AS o
     JOIN core.order_items AS i ON i.order_id = o.order_id
     JOIN core.products AS p ON p.product_id = i.product_id
     LEFT JOIN core.category_translation AS t ON t.product_category_name = p.product_category_name
-    WHERE o.order_status = 'delivered'
-        AND o.order_delivered_customer_date IS NOT NULL
 ),
 k AS (
     SELECT  order_id,

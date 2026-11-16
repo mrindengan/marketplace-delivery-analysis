@@ -1,14 +1,14 @@
 -- Grain: input = one row per order; output = one row per state.
 -- Expected: 96,470 orders, 6,534 late.
 -- Layout AI-drafted from D-21 and M-34 (Claude's example on different data); I filled in the names.
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH d AS (
     SELECT  b.customer_state,
             x.order_delivered_customer_date::date AS delivered_day,
             x.order_estimated_delivery_date::date AS estimated_day
-    FROM core.orders AS x
-    JOIN core.customers AS b ON b.customer_id = x.customer_id
-    WHERE x.order_status = 'delivered' 
-        AND x.order_delivered_customer_date IS NOT NULL
+    FROM core.v_delivered AS x
+    JOIN core.orders AS o ON o.order_id = x.order_id
+    JOIN core.customers AS b ON b.customer_id = o.customer_id
 ),
 c AS (
     SELECT  customer_state,

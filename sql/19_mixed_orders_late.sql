@@ -1,16 +1,15 @@
 -- Layout was AI-drafted from D-23, D-14, D-10 and D-07
 -- Grain: input = one row per order item; output = one row per group (1 category, 2+ categories).
 -- Expected: 96,470 orders, 6,534 late.
+-- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH d AS (
     SELECT  i.order_id,
             COALESCE(t.product_category_name_english, 'Uncategorised') AS cat,
             o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date AS is_late
-    FROM core.orders AS o
+    FROM core.v_delivered AS o
     JOIN core.order_items AS i ON i.order_id = o.order_id
     JOIN core.products AS p ON p.product_id = i.product_id
     LEFT JOIN core.category_translation AS t ON t.product_category_name = p.product_category_name
-    WHERE o.order_status = 'delivered'
-        AND o.order_delivered_customer_date IS NOT NULL
 ),
 k AS (
     SELECT  order_id,
