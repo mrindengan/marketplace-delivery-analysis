@@ -4,22 +4,37 @@
 -- AI-drafted from M-65 at my request (query written by Claude; I read it and ran it).
 WITH old_def AS (
     -- The delivered rule written out in full, as sql/28 check 2 has it.
-    SELECT  order_id,
-            order_delivered_customer_date::date > order_estimated_delivery_date::date AS is_late
+    SELECT
+        order_id,
+        order_delivered_customer_date::date > order_estimated_delivery_date::date AS is_late
     FROM core.orders
-    WHERE order_status = 'delivered'
+    WHERE
+        order_status = 'delivered'
         AND order_delivered_customer_date IS NOT NULL
 ),
+
 new_def AS (
-    SELECT  order_id,
-            is_late
+    SELECT
+        order_id,
+        is_late
     FROM core.v_delivered
 )
+
 -- EXCEPT in both directions: equal counts alone can hide different rows.
-SELECT  'in_view_not_old' AS problem,
-        a.*
-FROM (SELECT * FROM new_def EXCEPT SELECT * FROM old_def) AS a
+SELECT
+    'in_view_not_old' AS problem,
+    a.*
+FROM (
+    SELECT * FROM new_def
+    EXCEPT
+    SELECT * FROM old_def
+) AS a
 UNION ALL
-SELECT  'in_old_not_view',
-        b.*
-FROM (SELECT * FROM old_def EXCEPT SELECT * FROM new_def) AS b;
+SELECT
+    'in_old_not_view',
+    b.* -- noqa: AM04
+FROM (
+    SELECT * FROM old_def
+    EXCEPT
+    SELECT * FROM new_def
+) AS b;
