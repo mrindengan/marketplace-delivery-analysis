@@ -9,7 +9,8 @@ max_line_length = 120
 # AM05, ST09, AM06, RF02 and RF03 are style choices.
 # ST05 rewrites subqueries into CTEs: structure, not layout.
 # RF04 would rename output columns.
-exclude_rules = AM05, AL03, ST06, ST09, AM06, RF02, RF03, ST05, RF04
+# ST08 would remove the parentheses of DISTINCT (a, b), a row constructor in PostgreSQL; COUNT(DISTINCT a, b) is not valid.
+exclude_rules = AM05, AL03, ST06, ST09, AM06, RF02, RF03, ST05, RF04, ST08
 [sqlfluff:rules:layout.long_lines]
 # Measured: 100 of the 117 lines longer than 120 are comment lines, so comment lines are not counted.
 ignore_comment_lines = True

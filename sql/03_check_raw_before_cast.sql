@@ -12,35 +12,40 @@ SELECT
 FROM raw.orders;
 
 -- 2. Key test: is order_id, customer_id, seller_id, product_id unique?
-SELECT 'orders' AS tbl,
+SELECT
+    'orders' AS tbl,
     COUNT(*) AS all_rows,
     COUNT(DISTINCT order_id) AS distinct_keys,
-    COUNT(*) FILTER(WHERE order_id IS NULL OR order_id = '') AS missing_keys
+    COUNT(*) FILTER (WHERE order_id IS NULL OR order_id = '') AS missing_keys
 FROM raw.orders
 UNION ALL
-SELECT 'customers',
+SELECT
+    'customers',
     COUNT(*),
     COUNT(DISTINCT customer_id),
-    COUNT(*) FILTER(WHERE customer_id IS NULL OR customer_id = '') AS missing_keys
+    COUNT(*) FILTER (WHERE customer_id IS NULL OR customer_id = '') AS missing_keys
 FROM raw.customers
 UNION ALL
-SELECT 'sellers',
+SELECT
+    'sellers',
     COUNT(*),
     COUNT(DISTINCT seller_id),
-    COUNT(*) FILTER(WHERE seller_id IS NULL OR seller_id = '') AS missing_keys
+    COUNT(*) FILTER (WHERE seller_id IS NULL OR seller_id = '') AS missing_keys
 FROM raw.sellers
 UNION ALL
-SELECT 'products',
+SELECT
+    'products',
     COUNT(*),
     COUNT(DISTINCT product_id),
-    COUNT(*) FILTER(WHERE product_id IS NULL OR product_id = '') AS missing_keys
+    COUNT(*) FILTER (WHERE product_id IS NULL OR product_id = '') AS missing_keys
 FROM raw.products;
 
 -- 3. Key made of two columns (order_items)
 SELECT
     COUNT(*) AS all_rows,
     COUNT(DISTINCT(order_id, order_item_id)) AS distinct_pairs,
-    COUNT(*) FILTER (WHERE order_id IS NULL OR order_id = '' OR order_item_id IS NULL OR order_item_id = '') AS missing_keys
+    COUNT(*) FILTER (WHERE order_id IS NULL OR order_id = '' OR order_item_id IS NULL OR order_item_id = '')
+        AS missing_keys
 FROM raw.order_items;
 
 -- how many real people are in raw.customers?
@@ -48,10 +53,10 @@ SELECT COUNT(DISTINCT customer_unique_id) FROM raw.customers;
 
 -- 4. Is the key of reviews unique?
 SELECT
-    COUNT(*)                                AS all_rows,
-    COUNT(DISTINCT review_id)               AS distinct_review_ids,
-    COUNT(DISTINCT (review_id, order_id))   AS distinct_pairs,
-    COUNT(DISTINCT order_id)                AS distinct_orders
+    COUNT(*) AS all_rows,
+    COUNT(DISTINCT review_id) AS distinct_review_ids,
+    COUNT(DISTINCT(review_id, order_id)) AS distinct_pairs,
+    COUNT(DISTINCT order_id) AS distinct_orders
 FROM raw.reviews;
 
 -- 5. Missing values on reviews: NULL (no value) vs '' (empty text)
@@ -97,8 +102,9 @@ FROM raw.category_translation;
 SELECT
     COUNT(*) AS all_rows,
     COUNT(DISTINCT order_id) AS distinct_orders,
-    COUNT(DISTINCT (order_id, payment_sequential)) AS distinct_pairs,
-    COUNT(*) FILTER (WHERE order_id IS NULL OR order_id = '' OR payment_sequential IS NULL OR payment_sequential = '') AS missing_keys
+    COUNT(DISTINCT(order_id, payment_sequential)) AS distinct_pairs,
+    COUNT(*) FILTER (WHERE order_id IS NULL OR order_id = '' OR payment_sequential IS NULL OR payment_sequential = '')
+        AS missing_keys
 FROM raw.payments;
 
 -- 9. Missing values on payments: NULL vs ''
@@ -113,7 +119,7 @@ SELECT
 FROM raw.payments;
 
 -- 10. Shape of geolocation: does the zip prefix repeat (so there is no key)?
-SELECT 
+SELECT
     COUNT(*) AS all_rows,
     COUNT(DISTINCT geolocation_zip_code_prefix) AS distinct_zips,
     COUNT(*) FILTER (WHERE geolocation_zip_code_prefix IS NULL OR geolocation_zip_code_prefix = '') AS missing_zips
