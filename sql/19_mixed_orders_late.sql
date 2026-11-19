@@ -3,27 +3,32 @@
 -- Expected: 96,470 orders, 6,534 late.
 -- Reads core.v_delivered (M-66; edited by Claude Code, checked against the old file)
 WITH d AS (
-    SELECT  i.order_id,
-            COALESCE(t.product_category_name_english, 'Uncategorised') AS cat,
-            o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date AS is_late
+    SELECT
+        i.order_id,
+        COALESCE(t.product_category_name_english, 'Uncategorised') AS cat,
+        o.order_delivered_customer_date::date > o.order_estimated_delivery_date::date AS is_late
     FROM core.v_delivered AS o
     JOIN core.order_items AS i ON i.order_id = o.order_id
     JOIN core.products AS p ON p.product_id = i.product_id
     LEFT JOIN core.category_translation AS t ON t.product_category_name = p.product_category_name
 ),
+
 k AS (
-    SELECT  order_id,
-            COUNT(DISTINCT cat) AS n_cats,
-            BOOL_OR(is_late) AS is_late
+    SELECT
+        order_id,
+        COUNT(DISTINCT cat) AS n_cats,
+        BOOL_OR(is_late) AS is_late
     FROM d
     GROUP BY order_id
 )
-SELECT  CASE WHEN n_cats >= 2 THEN '2+' ELSE '1' END AS cats,
-        COUNT(*) AS n_orders,
-        COUNT(*) FILTER (WHERE is_late) AS n_late,
-        ROUND(100.0 * COUNT(*) FILTER (WHERE is_late) / COUNT(*), 2) AS late_pct,
-        SUM(COUNT(*)) OVER () AS total,
-        SUM(COUNT(*) FILTER (WHERE is_late)) OVER () AS total_late
+
+SELECT
+    CASE WHEN n_cats >= 2 THEN '2+' ELSE '1' END AS cats,
+    COUNT(*) AS n_orders,
+    COUNT(*) FILTER (WHERE is_late) AS n_late,
+    ROUND(100.0 * COUNT(*) FILTER (WHERE is_late) / COUNT(*), 2) AS late_pct,
+    SUM(COUNT(*)) OVER () AS total,
+    SUM(COUNT(*) FILTER (WHERE is_late)) OVER () AS total_late
 FROM k
 GROUP BY 1
 ORDER BY 1;
