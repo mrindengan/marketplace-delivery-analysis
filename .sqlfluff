@@ -1,0 +1,15 @@
+# SQLFluff settings for this repo, read by `python -m sqlfluff lint` from the repo root.
+[sqlfluff]
+# PostgreSQL, the dialect the SQL in sql/ and tests/ is written for.
+dialect = postgres
+# 120 characters, measured: 117 lines in sql/ and tests/ are longer than 120 (80 gave 384).
+max_line_length = 120
+# Switched off because they change structure, not layout, which is outside the plan's "layout fixes only":
+# AL03 would add output column names; ST06 would reorder columns.
+# AM05, ST09, AM06, RF02 and RF03 are style choices.
+# ST05 rewrites subqueries into CTEs: structure, not layout.
+# RF04 would rename output columns.
+exclude_rules = AM05, AL03, ST06, ST09, AM06, RF02, RF03, ST05, RF04
+[sqlfluff:rules:layout.long_lines]
+# Measured: 100 of the 117 lines longer than 120 are comment lines, so comment lines are not counted.
+ignore_comment_lines = True
