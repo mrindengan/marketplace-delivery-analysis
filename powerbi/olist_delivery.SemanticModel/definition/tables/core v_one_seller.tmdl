@@ -1,0 +1,81 @@
+table 'core v_one_seller'
+	lineageTag: 478cd100-9af4-46ec-bd78-7a2c1e1e50cb
+
+	column order_id
+		dataType: string
+		lineageTag: 1dc2eb23-5fbd-4327-925a-53bfabe9d865
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 57d1157a-175b-4d78-9d1c-6b71c9d4efef
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: df3b4c90-6035-4136-b419-a5a52557a700
+			defaultHierarchy: LocalDateTable_eb6064be-3a61-4f14-86eb-357ca79f6379.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3f7a98de-8146-45e6-a655-60bb4e027921
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: 0924ba8c-c8bd-4a43-bc5c-dee4f3a45072
+			defaultHierarchy: LocalDateTable_5d099573-5d9f-4d86-8890-71c11e9b5588.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: cc35782d-16a5-4c5c-9b68-141fb6a02211
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column due
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cdc36013-35c6-4fd6-a165-7e1198617297
+		summarizeBy: none
+		sourceColumn: due
+
+		variation Variation
+			isDefault
+			relationship: 64b5f495-2169-413b-9ee3-f542d89ea8ed
+			defaultHierarchy: LocalDateTable_8b0ebb60-cb24-4bd1-b0c4-8f448e802104.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3508c275-dac0-4134-afa9-03ecea050d01
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'core v_one_seller' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_one_seller = Source{[Schema="core",Item="v_one_seller"]}[Data]
+				in
+				    core_v_one_seller
+
+	annotation PBI_ResultType = Table
+

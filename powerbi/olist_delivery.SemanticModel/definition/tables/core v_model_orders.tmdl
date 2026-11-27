@@ -1,0 +1,72 @@
+table 'core v_model_orders'
+	lineageTag: 42420e78-107b-457c-9370-be4b28ae4610
+
+	column order_id
+		dataType: string
+		lineageTag: 27d030f1-6417-4805-9e34-e73422cb19c6
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a4f3e224-4a5d-408b-babe-e64817473176
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		variation Variation
+			isDefault
+			relationship: b7e629c5-63a3-49c0-9f48-c6e95f5f19bc
+			defaultHierarchy: LocalDateTable_8be0f79a-99d8-45ee-a994-6a094cda2357.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c60e8d6-3a50-41b2-acce-5168e5850e20
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_state
+		dataType: string
+		lineageTag: fe31bafe-d857-4de6-b8fe-ab4e510a322c
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_group
+		dataType: string
+		lineageTag: 76594f71-4d33-45a9-9634-57a55e360c59
+		summarizeBy: none
+		sourceColumn: review_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c36f84f-903e-4cec-bf67-56fbfae1af55
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'core v_model_orders' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_model_orders = Source{[Schema="core",Item="v_model_orders"]}[Data]
+				in
+				    core_v_model_orders
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+table 'core v_order_category'
+	lineageTag: 96d7b8ce-a9de-4552-8ef3-6ac8a3a0f940
+
+	column order_id
+		dataType: string
+		lineageTag: 43b8e1d9-dbee-4eee-9a2e-2db630bfdc13
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: d9edf0ed-1d8f-422d-8f35-ab1a2d32985a
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'core v_order_category' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_order_category = Source{[Schema="core",Item="v_order_category"]}[Data]
+				in
+				    core_v_order_category
+
+	annotation PBI_ResultType = Table
+

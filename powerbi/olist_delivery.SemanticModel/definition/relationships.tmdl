@@ -1,0 +1,30 @@
+relationship b7e629c5-63a3-49c0-9f48-c6e95f5f19bc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'core v_model_orders'.purchase_date
+	toColumn: LocalDateTable_8be0f79a-99d8-45ee-a994-6a094cda2357.Date
+
+relationship df3b4c90-6035-4136-b419-a5a52557a700
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'core v_one_seller'.order_approved_at
+	toColumn: LocalDateTable_eb6064be-3a61-4f14-86eb-357ca79f6379.Date
+
+relationship 0924ba8c-c8bd-4a43-bc5c-dee4f3a45072
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'core v_one_seller'.order_delivered_carrier_date
+	toColumn: LocalDateTable_5d099573-5d9f-4d86-8890-71c11e9b5588.Date
+
+relationship 64b5f495-2169-413b-9ee3-f542d89ea8ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'core v_one_seller'.due
+	toColumn: LocalDateTable_8b0ebb60-cb24-4bd1-b0c4-8f448e802104.Date
+
+relationship AutoDetected_cac0479a-79ea-4866-a096-9b71c2eeefd2
+	fromColumn: 'core v_order_category'.order_id
+	toColumn: 'core v_model_orders'.order_id
+
+relationship AutoDetected_4e2740fc-dbf4-4f96-90dc-58e8c292bc7c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'core v_one_seller'.order_id
+	toColumn: 'core v_model_orders'.order_id
+
