@@ -1,0 +1,84 @@
+table Date
+	lineageTag: c90a4e2d-f866-4ba9-ad29-47dda7ce5643
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: c2711fb9-df13-445f-bb46-4ab8b4afb47a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: e54573a6-c5ec-4e4c-b83c-eebc2ec608f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNo
+		formatString: 0
+		lineageTag: ad46c266-f89b-4406-9b81-f4a3c4d58cb1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MonthNo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 73dcf892-a612-498d-a28d-381a7277ff3d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: MonthNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		lineageTag: 0f09120e-65a2-44b4-b376-bdcff36d7f50
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [YearMonth]
+
+		annotation SummarizationSetBy = Automatic
+
+	hierarchy Calendar
+		lineageTag: 2c853c47-9429-499e-b59e-d90ea429a5b1
+
+		level Year
+			lineageTag: ac0674e8-75da-4ab7-ad49-bf2cfbfc06a4
+			column: Year
+
+		level Month
+			lineageTag: dad759e7-4afb-4c9f-9736-15d752806756
+			column: Month
+
+	partition Date = calculated
+		mode: import
+		source = ```
+				
+				VAR first_month_start =
+				    DATE(
+				        YEAR(MIN(Orders[purchase_date])),
+				        MONTH(MIN(Orders[purchase_date])),
+				        1
+				    )
+				VAR last_month_end = 
+				    EOMONTH(MAX(Orders[purchase_date]), 0)
+				RETURN
+				    ADDCOLUMNS(
+				        CALENDAR(first_month_start, last_month_end),
+				        "Year", YEAR([Date]),
+				        "MonthNo", MONTH([Date]),
+				        "Month", FORMAT([Date], "MMM"),
+				        "YearMonth", FORMAT([Date], "YYYY-MM")
+				    )
+				```
+
+	annotation PBI_Id = 8add81ec28ac49efb910351cd52b2845
+

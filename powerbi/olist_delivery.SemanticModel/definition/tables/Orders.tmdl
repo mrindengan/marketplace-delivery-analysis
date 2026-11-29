@@ -1,4 +1,4 @@
-table 'core v_model_orders'
+table Orders
 	lineageTag: 42420e78-107b-457c-9370-be4b28ae4610
 
 	column order_id
@@ -15,11 +15,6 @@ table 'core v_model_orders'
 		lineageTag: a4f3e224-4a5d-408b-babe-e64817473176
 		summarizeBy: none
 		sourceColumn: purchase_date
-
-		variation Variation
-			isDefault
-			relationship: b7e629c5-63a3-49c0-9f48-c6e95f5f19bc
-			defaultHierarchy: LocalDateTable_8be0f79a-99d8-45ee-a994-6a094cda2357.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -59,7 +54,7 @@ table 'core v_model_orders'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'core v_model_orders' = m
+	partition Orders = m
 		mode: import
 		source =
 				let
@@ -67,6 +62,8 @@ table 'core v_model_orders'
 				    core_v_model_orders = Source{[Schema="core",Item="v_model_orders"]}[Data]
 				in
 				    core_v_model_orders
+
+	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

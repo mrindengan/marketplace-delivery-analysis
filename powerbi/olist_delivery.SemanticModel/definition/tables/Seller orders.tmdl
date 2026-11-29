@@ -1,4 +1,4 @@
-table 'core v_one_seller'
+table 'Seller orders'
 	lineageTag: 478cd100-9af4-46ec-bd78-7a2c1e1e50cb
 
 	column order_id
@@ -16,11 +16,6 @@ table 'core v_one_seller'
 		summarizeBy: none
 		sourceColumn: order_approved_at
 
-		variation Variation
-			isDefault
-			relationship: df3b4c90-6035-4136-b419-a5a52557a700
-			defaultHierarchy: LocalDateTable_eb6064be-3a61-4f14-86eb-357ca79f6379.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column order_delivered_carrier_date
@@ -29,11 +24,6 @@ table 'core v_one_seller'
 		lineageTag: 3f7a98de-8146-45e6-a655-60bb4e027921
 		summarizeBy: none
 		sourceColumn: order_delivered_carrier_date
-
-		variation Variation
-			isDefault
-			relationship: 0924ba8c-c8bd-4a43-bc5c-dee4f3a45072
-			defaultHierarchy: LocalDateTable_5d099573-5d9f-4d86-8890-71c11e9b5588.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -52,11 +42,6 @@ table 'core v_one_seller'
 		summarizeBy: none
 		sourceColumn: due
 
-		variation Variation
-			isDefault
-			relationship: 64b5f495-2169-413b-9ee3-f542d89ea8ed
-			defaultHierarchy: LocalDateTable_8b0ebb60-cb24-4bd1-b0c4-8f448e802104.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	column is_late
@@ -68,7 +53,7 @@ table 'core v_one_seller'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'core v_one_seller' = m
+	partition 'Seller orders' = m
 		mode: import
 		source =
 				let
@@ -76,6 +61,8 @@ table 'core v_one_seller'
 				    core_v_one_seller = Source{[Schema="core",Item="v_one_seller"]}[Data]
 				in
 				    core_v_one_seller
+
+	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "e3d6b053c5c7b909b5e5",
+  "name": "c3b37dd2db99e9ed4b32",
   "position": {
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 314.923868071492,
-    "width": 312.86554213638419,
+    "height": 280,
+    "width": 280,
     "tabOrder": 0
   },
   "visual": {
@@ -22,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "core v_model_orders"
+                          "Entity": "Orders"
                         }
                       },
                       "Property": "order_id"
@@ -31,7 +31,7 @@
                   "Function": 5
                 }
               },
-              "queryRef": "Min(core v_model_orders.order_id)",
+              "queryRef": "Min(Orders.order_id)",
               "nativeQueryRef": "Count of order_id"
             }
           ]
@@ -52,14 +52,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'v_model_orders'"
-                }
-              }
-            },
-            "heading": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Heading3'"
+                  "Value": "'Orders'"
                 }
               }
             },
@@ -73,40 +66,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "visualHeader": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "25D"
                 }
               }
             }
@@ -119,14 +79,14 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "db33b2fa031d2132c66f",
+        "name": "17d9d8613b11b52f10cb",
         "field": {
           "Aggregation": {
             "Expression": {
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "core v_model_orders"
+                    "Entity": "Orders"
                   }
                 },
                 "Property": "order_id"

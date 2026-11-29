@@ -1,4 +1,4 @@
-table 'core v_order_category'
+table 'Order categories'
 	lineageTag: 96d7b8ce-a9de-4552-8ef3-6ac8a3a0f940
 
 	column order_id
@@ -17,7 +17,7 @@ table 'core v_order_category'
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'core v_order_category' = m
+	partition 'Order categories' = m
 		mode: import
 		source =
 				let
@@ -25,6 +25,8 @@ table 'core v_order_category'
 				    core_v_order_category = Source{[Schema="core",Item="v_order_category"]}[Data]
 				in
 				    core_v_order_category
+
+	changedProperty = Name
 
 	annotation PBI_ResultType = Table
 

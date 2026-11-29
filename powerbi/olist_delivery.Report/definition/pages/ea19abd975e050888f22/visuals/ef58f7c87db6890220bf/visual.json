@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "0dc540252226574b556f",
+  "name": "ef58f7c87db6890220bf",
   "position": {
-    "x": 312.86554213638419,
+    "x": 279.93232717465952,
     "y": 0,
-    "z": 2,
-    "height": 315,
-    "width": 313,
-    "tabOrder": 2
+    "z": 1,
+    "height": 280,
+    "width": 280,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "cardVisual",
@@ -22,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "core v_order_category"
+                          "Entity": "Seller orders"
                         }
                       },
                       "Property": "order_id"
@@ -31,7 +31,7 @@
                   "Function": 5
                 }
               },
-              "queryRef": "Min(core v_order_category.order_id)",
+              "queryRef": "Min(Seller orders.order_id)",
               "nativeQueryRef": "Count of order_id"
             }
           ]
@@ -52,14 +52,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'v_order_category'"
+                  "Value": "'Seller orders'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "19D"
+                  "Value": "25D"
                 }
               }
             },
@@ -67,13 +67,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'center'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             }
@@ -86,14 +79,14 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "d0efa21aca31de2cda19",
+        "name": "c503ee347f9cebae4666",
         "field": {
           "Aggregation": {
             "Expression": {
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "core v_order_category"
+                    "Entity": "Seller orders"
                   }
                 },
                 "Property": "order_id"

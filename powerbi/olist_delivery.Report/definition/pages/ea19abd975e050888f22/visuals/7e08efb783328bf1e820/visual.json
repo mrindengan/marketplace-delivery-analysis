@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "88b38f3b845775e5506d",
+  "name": "7e08efb783328bf1e820",
   "position": {
-    "x": 625.73108427276838,
+    "x": 559.864654349319,
     "y": 0,
-    "z": 1,
-    "height": 315,
-    "width": 313,
-    "tabOrder": 1
+    "z": 2,
+    "height": 280,
+    "width": 280,
+    "tabOrder": 2
   },
   "visual": {
     "visualType": "cardVisual",
@@ -22,7 +22,7 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "core v_one_seller"
+                          "Entity": "Order categories"
                         }
                       },
                       "Property": "order_id"
@@ -31,7 +31,7 @@
                   "Function": 5
                 }
               },
-              "queryRef": "Min(core v_one_seller.order_id)",
+              "queryRef": "Min(Order categories.order_id)",
               "nativeQueryRef": "Count of order_id"
             }
           ]
@@ -52,21 +52,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'v_one_seller'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'Order categories'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "25D"
                 }
               }
             },
@@ -86,14 +79,14 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "cd92beb6cac974badca0",
+        "name": "937f912b06413d7d33ce",
         "field": {
           "Aggregation": {
             "Expression": {
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "core v_one_seller"
+                    "Entity": "Order categories"
                   }
                 },
                 "Property": "order_id"

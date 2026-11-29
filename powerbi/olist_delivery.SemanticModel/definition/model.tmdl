@@ -7,20 +7,16 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["core v_model_orders","core v_order_category","core v_one_seller"]
+annotation PBI_QueryOrder = ["Orders","Order categories","Seller orders"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
-ref table 'core v_model_orders'
-ref table DateTableTemplate_1e6c5ca5-c7e7-423b-a8e6-0eb6cf2a3cc4
-ref table LocalDateTable_8be0f79a-99d8-45ee-a994-6a094cda2357
-ref table 'core v_order_category'
-ref table 'core v_one_seller'
-ref table LocalDateTable_eb6064be-3a61-4f14-86eb-357ca79f6379
-ref table LocalDateTable_5d099573-5d9f-4d86-8890-71c11e9b5588
-ref table LocalDateTable_8b0ebb60-cb24-4bd1-b0c4-8f448e802104
+ref table Orders
+ref table 'Order categories'
+ref table 'Seller orders'
+ref table Date
 
 ref cultureInfo en-US
 
