@@ -13,3 +13,15 @@ relationship 80b2b4ba-84ee-4188-26ab-d10eaf790d9d
 	fromColumn: Orders.purchase_date
 	toColumn: Date.Date
 
+relationship d79657e9-2b53-44af-478a-0f1fadc3ecd0
+	fromColumn: 'All orders'.purchase_date
+	toColumn: Date.Date
+
+relationship AutoDetected_15814e13-ff18-415f-b310-5096bf115163
+	fromColumn: Orders.customer_state
+	toColumn: State.customer_state
+
+relationship AutoDetected_5467efa1-2aef-434c-a3a2-06b1ed007026
+	fromColumn: 'All orders'.customer_state
+	toColumn: State.customer_state
+

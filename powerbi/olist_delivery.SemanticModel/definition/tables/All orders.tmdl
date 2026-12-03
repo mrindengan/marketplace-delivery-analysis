@@ -1,0 +1,64 @@
+table 'All orders'
+	lineageTag: 50e229b3-9648-45a7-93b8-f1a196308111
+
+	column order_id
+		dataType: string
+		isHidden
+		lineageTag: f40019e4-cccb-4ba3-96d6-b4aea2c5d867
+		summarizeBy: none
+		sourceColumn: order_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: ffce7a1a-05ed-438f-9aa6-921d56b3c91b
+		summarizeBy: none
+		sourceColumn: purchase_date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column customer_state
+		dataType: string
+		isHidden
+		lineageTag: 4eb08e1e-f2b4-47df-9585-296a54ef0f71
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_overdue
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 19c594b1-ebe4-454c-83c9-fc00a5d0240b
+		summarizeBy: none
+		sourceColumn: is_overdue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'All orders' = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_k4_orders = Source{[Schema="core",Item="v_k4_orders"]}[Data]
+				in
+				    core_v_k4_orders
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

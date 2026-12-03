@@ -7,6 +7,8 @@ table Orders
 		summarizeBy: none
 		sourceColumn: order_id
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column purchase_date
@@ -15,6 +17,8 @@ table Orders
 		lineageTag: a4f3e224-4a5d-408b-babe-e64817473176
 		summarizeBy: none
 		sourceColumn: purchase_date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -27,6 +31,8 @@ table Orders
 		summarizeBy: none
 		sourceColumn: is_late
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column customer_state
@@ -34,6 +40,8 @@ table Orders
 		lineageTag: fe31bafe-d857-4de6-b8fe-ab4e510a322c
 		summarizeBy: none
 		sourceColumn: customer_state
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -43,16 +51,20 @@ table Orders
 		summarizeBy: none
 		sourceColumn: review_group
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column review_score
 		dataType: int64
 		formatString: 0
 		lineageTag: 1c36f84f-903e-4cec-bf67-56fbfae1af55
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: review_score
 
-		annotation SummarizationSetBy = Automatic
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
 
 	partition Orders = m
 		mode: import

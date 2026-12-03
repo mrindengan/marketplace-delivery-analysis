@@ -15,7 +15,7 @@ table Date
 	column Year
 		formatString: 0
 		lineageTag: e54573a6-c5ec-4e4c-b83c-eebc2ec608f2
-		summarizeBy: none
+		summarizeBy: sum
 		isNameInferred
 		sourceColumn: [Year]
 
@@ -24,7 +24,7 @@ table Date
 	column MonthNo
 		formatString: 0
 		lineageTag: ad46c266-f89b-4406-9b81-f4a3c4d58cb1
-		summarizeBy: none
+		summarizeBy: sum
 		isNameInferred
 		sourceColumn: [MonthNo]
 

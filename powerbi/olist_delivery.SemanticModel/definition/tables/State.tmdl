@@ -1,0 +1,22 @@
+table State
+	lineageTag: 71e92857-3468-40ed-b8ec-b7ef8b4db53a
+
+	column customer_state
+		dataType: string
+		lineageTag: a7ac0c76-f03d-4238-b39f-9379aa1c106c
+		summarizeBy: none
+		sourceColumn: customer_state
+
+		annotation SummarizationSetBy = Automatic
+
+	partition State = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_state = Source{[Schema="core",Item="v_state"]}[Data]
+				in
+				    core_v_state
+
+	changedProperty = Name
+

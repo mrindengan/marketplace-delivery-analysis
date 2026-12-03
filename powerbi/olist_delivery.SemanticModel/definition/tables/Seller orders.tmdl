@@ -7,6 +7,8 @@ table 'Seller orders'
 		summarizeBy: none
 		sourceColumn: order_id
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column order_approved_at
@@ -15,6 +17,8 @@ table 'Seller orders'
 		lineageTag: 57d1157a-175b-4d78-9d1c-6b71c9d4efef
 		summarizeBy: none
 		sourceColumn: order_approved_at
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -25,6 +29,8 @@ table 'Seller orders'
 		summarizeBy: none
 		sourceColumn: order_delivered_carrier_date
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column seller_id
@@ -32,6 +38,8 @@ table 'Seller orders'
 		lineageTag: cc35782d-16a5-4c5c-9b68-141fb6a02211
 		summarizeBy: none
 		sourceColumn: seller_id
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -42,6 +50,8 @@ table 'Seller orders'
 		summarizeBy: none
 		sourceColumn: due
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column is_late
@@ -50,6 +60,8 @@ table 'Seller orders'
 		lineageTag: 3508c275-dac0-4134-afa9-03ecea050d01
 		summarizeBy: none
 		sourceColumn: is_late
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

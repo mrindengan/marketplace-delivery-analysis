@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Orders","Order categories","Seller orders"]
+annotation PBI_QueryOrder = ["Orders","Order categories","Seller orders","_Measures","All orders","State"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -17,6 +17,9 @@ ref table Orders
 ref table 'Order categories'
 ref table 'Seller orders'
 ref table Date
+ref table _Measures
+ref table 'All orders'
+ref table State
 
 ref cultureInfo en-US
 

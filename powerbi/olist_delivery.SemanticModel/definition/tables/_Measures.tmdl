@@ -1,0 +1,61 @@
+table _Measures
+	lineageTag: 00f46361-eea0-4c73-b292-9741552fb38d
+
+	measure 'Late Orders' =
+			// Orders that arrived after the promised day (calendar day). Reads Orders[is_late], not Seller orders (M-84)
+			CALCULATE(
+			    COUNTROWS(Orders),
+			    Orders[is_late] = TRUE()
+			)
+		formatString: #,0
+		lineageTag: 7f2f12c5-2d04-4b68-a661-8c9a7fec6a06
+
+		changedProperty = IsHidden
+
+	measure 'Late Rate' =
+			// Late Orders divided by all delivered orders in the same filter. DIVIDE gives blank if the base is 0
+			DIVIDE([Late Orders], COUNTROWS(Orders))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f418627f-f741-44ff-94b6-16cd8016363d
+
+		changedProperty = IsHidden
+
+	measure 'Overdue Orders' =
+			// Orders with no delivered date whose promised day is before the snapshot (K4). Reads All orders[is_overdue]; not the same group as late.
+			CALCULATE(
+			    COUNTROWS('All orders'),
+			    'All orders'[is_overdue] = TRUE()
+			)
+		formatString: #,0
+		lineageTag: 88920219-6516-4c42-9a4c-20114ea1a8db
+
+	measure 'Overdue Rate' =
+			// Overdue Orders divided by all orders in the same filter, any status. DIVIDE gives blank if the base is 0.
+			DIVIDE([Overdue Orders], COUNTROWS('All orders'))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e90bf9f1-7d30-43a1-9d10-8832435fc1f5
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: fc0a8e24-7389-4f23-b9ee-c42adcc8cb17
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+
