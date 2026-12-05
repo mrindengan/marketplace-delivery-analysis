@@ -3,6 +3,7 @@
 --   per purchase month it matches sql/kpi_02 (25 rows, 0 rows both ways with EXCEPT). Any other number is a fail.
 -- Source of the K4 visuals in Power BI (M-89). The overdue rule and the snapshot are those of sql/kpi_02 (K4, M-54).
 -- The late flag of delivered orders stays on core.v_model_orders (M-84); overdue and late are different groups.
+-- Not imported into Power BI; read by core.v_order_fact (M-97).
 CREATE OR REPLACE VIEW core.v_k4_orders AS
 -- snap: the K4 snapshot, the latest of the four event columns (2018-10-17 17:30:18, set by the purchase column; M-54).
 WITH snap AS (

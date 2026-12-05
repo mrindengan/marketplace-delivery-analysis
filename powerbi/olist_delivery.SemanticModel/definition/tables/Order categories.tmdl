@@ -30,7 +30,5 @@ table 'Order categories'
 				in
 				    core_v_order_category
 
-	changedProperty = Name
-
 	annotation PBI_ResultType = Table
 

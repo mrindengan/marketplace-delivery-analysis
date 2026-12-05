@@ -15,7 +15,7 @@ table Date
 	column Year
 		formatString: 0
 		lineageTag: e54573a6-c5ec-4e4c-b83c-eebc2ec608f2
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year]
 
@@ -24,7 +24,7 @@ table Date
 	column MonthNo
 		formatString: 0
 		lineageTag: ad46c266-f89b-4406-9b81-f4a3c4d58cb1
-		summarizeBy: sum
+		summarizeBy: none
 		isNameInferred
 		sourceColumn: [MonthNo]
 
@@ -60,16 +60,16 @@ table Date
 
 	partition Date = calculated
 		mode: import
-		source = ```
+		source =
 				
+				VAR first_purchase =
+				    MINX(FILTER(Orders, Orders[is_delivered]), Orders[purchase_date])
+				VAR last_purchase =
+				    MAXX(FILTER(Orders, Orders[is_delivered]), Orders[purchase_date])
 				VAR first_month_start =
-				    DATE(
-				        YEAR(MIN(Orders[purchase_date])),
-				        MONTH(MIN(Orders[purchase_date])),
-				        1
-				    )
-				VAR last_month_end = 
-				    EOMONTH(MAX(Orders[purchase_date]), 0)
+				    DATE(YEAR(first_purchase), MONTH(first_purchase), 1)
+				VAR last_month_end =
+				    EOMONTH(last_purchase, 0)
 				RETURN
 				    ADDCOLUMNS(
 				        CALENDAR(first_month_start, last_month_end),
@@ -78,7 +78,6 @@ table Date
 				        "Month", FORMAT([Date], "MMM"),
 				        "YearMonth", FORMAT([Date], "YYYY-MM")
 				    )
-				```
 
 	annotation PBI_Id = 8add81ec28ac49efb910351cd52b2845
 

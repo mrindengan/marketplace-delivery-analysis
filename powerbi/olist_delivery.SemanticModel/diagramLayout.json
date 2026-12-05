@@ -4,13 +4,13 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 352.79998779296875,
+        "x": 0,
         "y": 0
       },
       "nodes": [
         {
           "location": {
-            "x": 360.1847511806298,
+            "x": 313.1847511806298,
             "y": 0
           },
           "nodeIndex": "Orders",
@@ -23,7 +23,7 @@
         },
         {
           "location": {
-            "x": 689.36163941535983,
+            "x": 677.36163941535983,
             "y": 0
           },
           "nodeIndex": "Order categories",
@@ -39,19 +39,6 @@
             "x": 0,
             "y": 0
           },
-          "nodeIndex": "Seller orders",
-          "nodeLineageTag": "478cd100-9af4-46ec-bd78-7a2c1e1e50cb",
-          "size": {
-            "height": 224,
-            "width": 234
-          },
-          "zIndex": 4
-        },
-        {
-          "location": {
-            "x": 358.96163026008639,
-            "y": 325
-          },
           "nodeIndex": "Date",
           "nodeLineageTag": "c90a4e2d-f866-4ba9-ad29-47dda7ce5643",
           "size": {
@@ -62,8 +49,8 @@
         },
         {
           "location": {
-            "x": 701.16164246711764,
-            "y": 390.76627729433557
+            "x": 634.76164094123874,
+            "y": 229.76627729433557
           },
           "nodeIndex": "_Measures",
           "nodeLineageTag": "00f46361-eea0-4c73-b292-9741552fb38d",
@@ -75,23 +62,11 @@
         },
         {
           "location": {
-            "x": 702.36162415657077,
-            "y": 177
-          },
-          "nodeIndex": "All orders",
-          "nodeLineageTag": "50e229b3-9648-45a7-93b8-f1a196308111",
-          "size": {
-            "height": 176,
-            "width": 234
-          },
-          "zIndex": 7
-        },
-        {
-          "location": {
-            "x": 1002.3616241565708,
-            "y": 0
+            "x": 310.76162568244968,
+            "y": 341
           },
           "nodeIndex": "State",
+          "nodeLineageTag": "71e92857-3468-40ed-b8ec-b7ef8b4db53a",
           "size": {
             "height": 104,
             "width": 234

@@ -3,6 +3,7 @@ table Orders
 
 	column order_id
 		dataType: string
+		isHidden
 		lineageTag: 27d030f1-6417-4805-9e34-e73422cb19c6
 		summarizeBy: none
 		sourceColumn: order_id
@@ -13,6 +14,7 @@ table Orders
 
 	column purchase_date
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: a4f3e224-4a5d-408b-babe-e64817473176
 		summarizeBy: none
@@ -26,6 +28,7 @@ table Orders
 
 	column is_late
 		dataType: boolean
+		isHidden
 		formatString: """TRUE"";""TRUE"";""FALSE"""
 		lineageTag: 4c60e8d6-3a50-41b2-acce-5168e5850e20
 		summarizeBy: none
@@ -37,6 +40,7 @@ table Orders
 
 	column customer_state
 		dataType: string
+		isHidden
 		lineageTag: fe31bafe-d857-4de6-b8fe-ab4e510a322c
 		summarizeBy: none
 		sourceColumn: customer_state
@@ -66,16 +70,87 @@ table Orders
 
 		annotation SummarizationSetBy = User
 
+	column is_overdue
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d358254d-e663-4150-8484-7ad2a5c9c7b1
+		summarizeBy: none
+		sourceColumn: is_overdue
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 959ef57b-8529-481e-acbb-029262a14cf3
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_one_seller
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4ee9da8-9811-46d0-9e82-362026c225c1
+		summarizeBy: none
+		sourceColumn: is_one_seller
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 74a732c6-0a1b-460a-80d2-602df412b8ed
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column due
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 321d2690-2199-4953-ae22-92db529b93b9
+		summarizeBy: none
+		sourceColumn: due
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: cced0b6d-4805-413b-bbc7-3af10ba9b30a
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2a04811a-0695-46d5-938b-f329e9d316e1
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Orders = m
 		mode: import
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
-				    core_v_model_orders = Source{[Schema="core",Item="v_model_orders"]}[Data]
+				    core_v_order_fact = Source{[Schema="core",Item="v_order_fact"]}[Data]
 				in
-				    core_v_model_orders
-
-	changedProperty = Name
+				    core_v_order_fact
 
 	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
 

@@ -18,5 +18,3 @@ table State
 				in
 				    core_v_state
 
-	changedProperty = Name
-

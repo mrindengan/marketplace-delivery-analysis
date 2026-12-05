@@ -2,6 +2,7 @@
 -- Expected: 96,470 rows and 96,470 distinct orders, 6,534 late; usable 95,635, no_score 646, conflicting 189, z_unexpected 0;
 --   avg_score 4.158, pct_1_2 12.77, 27 states (M-75). Any other number is a fail.
 -- Reads core.v_delivered (M-41); the review rules follow M-05, M-06 and M-08 and give the K8 and K9 values of sql/kpi_05.
+-- Not imported into Power BI; read by core.v_order_fact (M-97).
 CREATE OR REPLACE VIEW core.v_model_orders AS
 -- r: one row per order that has reviews; lo and hi are its lowest and highest score, so lo <> hi means conflicting (M-06).
 WITH r AS (
