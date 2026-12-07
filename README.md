@@ -1,3 +1,7 @@
+# Late deliveries, unhappy customers (Olist)
+
+*Work in progress: Steps 1 to 5 done, Step 6 (Power BI) under way; findings come at Step 9.*
+
 ## Data load and reconciliation
 
 <!-- AI-drafted from M-10 to M-18, D-10 and my own psql outputs (2026-10-29) -->
@@ -52,7 +56,7 @@ Rejected rows: 0. Every CSV row loaded into `raw`, and every `raw` row into `cor
 ### The 2 translations added by hand (D-10)
 `portateis_cozinha_e_preparadores_de_alimentos` became `food_prep_and_small_kitchen_appliances`, and `pc_gamer` stays `pc_gamer`. They are not from the source data. I wrote the first label from its meaning, using Google Translate and an AI cross-check, with no dictionary. They sit in `core` only, through their own labeled `INSERT`; `raw` stays an exact copy of the CSV.
 
-### Known limits and open items (updated after Step 4 and Step 5)
+### Known limits (updated after Steps 4 to 6)
 <!-- AI-drafted from M-21, M-25, M-27, D-16 and M-28 (derived text), 5 Nov 2026 -->
 - 814 review rows share a `review_id`: 789 review IDs, each one customer's review attached to several of that customer's orders, with the same score on every row. All rows are kept (M-27).
 - One order has no payment row (99,441 orders, 99,440 with payments). It is kept and logged; no KPI uses payments (M-25).

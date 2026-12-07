@@ -1,6 +1,6 @@
 # KPI dictionary: late deliveries (Olist)
 
-**Status: provisional.** *AI-drafted from D-06 to D-09 and minor decisions M-01 to M-09 (`docs/decisions.md`), 26 Oct 2026. Values updated on 5 Nov 2026 from the Step 5 SQL files on 6 Nov 2026 (K5, from `sql/kpi_03` and M-42) and on 13 Nov 2026 (K4 snapshot check and the flag on the last two months, from M-54 and M-55) and on 16 Nov 2026 (the conflicting-review counts and the K10 bound wording, from M-62); derived text, AI-drafted, adds nothing new.* K1 to K10 hold SQL values (K5 since 6 Nov 2026); the last two months of K4 are flagged insignificant (M-55, 13 Nov 2026).
+**Status: provisional.** *AI-drafted from D-06 to D-09, M-01 to M-09 and the later records cited under each KPI; each update has its line in `docs/ai_log.md`; derived text, adds nothing new.*
 
 ## Base populations
 
@@ -50,7 +50,7 @@ Left out of every rate: the 6 canceled orders that have a delivered date (D-08).
 - **Snapshot:** 2018-10-17 17:30:18, the latest of the four event columns (purchase, approved, carrier hand-over, customer delivery). The promised date is left out because it points to the future. **Checked 13 Nov 2026 (M-54):** the purchase column sets it (the order has no other dates); the other three columns end on 3 Sept (approval), 11 Sept (carrier) and 17 Oct 13:22:46 (delivery), so no date-conflict order sets the snapshot.
 - **Includes** every status, including the 8 orders with status `delivered` but no delivered date.
 - **Warning rule:** if K2 falls while K4 rises in the same month, the improvement is not counted.
-- **Last months (checked 13 Nov 2026, M-55):** September 2018 has 16 orders (15 overdue, 93.75%) and October 2018 has 4 (1 overdue, 25.00%), 20 in all. Both are flagged insignificant and kept in; reason (my reading, not confirmed by the data): they are the end of the snapshot, the records end there, and the number of orders is tiny. August 2018 (6,512 orders, 2.47%) is not flagged.
+- **Last months (checked 13 Nov 2026, M-55):** September 2018 has 16 orders (15 overdue, 93.75%) and October 2018 has 4 (1 overdue, 25.00%), 20 in all. Both are flagged insignificant and kept in; reason (my reading, not confirmed by the data): they are the end of the snapshot, the records end there, and the number of orders is tiny. August 2018 (6,512 orders, 2.47%) is not flagged. On the dashboard the monthly lines run Jan 2017 to Aug 2018 (M-103); the 2016 months and Sep-Oct 2018 are left off the lines, not out of the totals, and are flagged in `docs/data_quality_log.md` (M-90, M-105).
 - **Value overall (`sql/kpi_02`, 1 Nov):** 2,961 of 99,441, about 2.98%. The overall value does not change with the flag (M-55).
 - **Source:** D-08, M-01, M-54, M-55.
 

@@ -14,7 +14,7 @@ The Head of Operations decides which of three levers to fund next quarter: selle
 Which lever is the pain point, and in what order the levers contribute to late orders. A late order is counted under every cause that applies. The analysis can say what contributes and where to prioritize. It cannot prove that a lever would work. (D-01, D-03)
 
 ## How success is judged
-- **The metric is late rate.** Its denominator is defined in Step 2. Delivery time (purchase to delivery) is watched alongside it, because late rate alone can improve by changing the promised date. (D-02)
+- **The metric is late rate.** Its denominator is defined in Step 2 (D-08: late orders over delivered orders, 96,470; K2 in `docs/kpi_dictionary.md`). Delivery time (purchase to delivery) is watched alongside it, because late rate alone can improve by changing the promised date. (D-02)
 - **The analysis succeeds if it tells which lever is the pain point.** It promises no target number. The insights include an estimate labelled as a scenario, not a forecast. (D-03)
 
 ## Out of scope
