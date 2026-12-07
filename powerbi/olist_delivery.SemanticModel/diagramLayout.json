@@ -36,19 +36,6 @@
         },
         {
           "location": {
-            "x": 0,
-            "y": 0
-          },
-          "nodeIndex": "Date",
-          "nodeLineageTag": "c90a4e2d-f866-4ba9-ad29-47dda7ce5643",
-          "size": {
-            "height": 200,
-            "width": 234
-          },
-          "zIndex": 6
-        },
-        {
-          "location": {
             "x": 634.76164094123874,
             "y": 229.76627729433557
           },
@@ -69,6 +56,18 @@
           "nodeLineageTag": "71e92857-3468-40ed-b8ec-b7ef8b4db53a",
           "size": {
             "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Date",
+          "size": {
+            "height": 200,
             "width": 234
           },
           "zIndex": 0

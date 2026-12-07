@@ -38,25 +38,22 @@ table _Measures
 		formatString: #,0
 		lineageTag: 02db4dde-c582-41ab-9648-5628aa6e3a2f
 
-	column Column1
-		dataType: string
-		isHidden
-		lineageTag: fc0a8e24-7389-4f23-b9ee-c42adcc8cb17
-		summarizeBy: none
-		sourceColumn: Column1
-
-		changedProperty = IsHidden
-
-		annotation SummarizationSetBy = Automatic
+	measure 'All Orders' =
+			
+			// Every row of Sales, any status: the base of a rate
+			COUNTROWS(Orders)
+		formatString: #,0
+		lineageTag: edf1d22b-96b1-4405-b14c-ed6d3dda5437
 
 	partition _Measures = m
 		mode: import
 		source =
 				let
 				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
-				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
 				in
-				    #"Changed Type"
+				    #"Removed Columns"
 
 	annotation PBI_ResultType = Table
 

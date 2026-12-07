@@ -58,3 +58,11 @@ Rejected rows: 0. Every CSV row loaded into `raw`, and every `raw` row into `cor
 - One order has no payment row (99,441 orders, 99,440 with payments). It is kept and logged; no KPI uses payments (M-25).
 - `order_items.product_id` now has a NOT NULL rule (M-21).
 - Geolocation stays as loaded in `core`. For the distance analysis each zip prefix is placed at the median of its points, in views defined in `sql/07_geo_prefix.sql` (D-16, M-28).
+
+<!-- AI-drafted from D-06, D-08, D-15 to D-18, M-05, M-06, M-62, M-89, M-90, M-103, M-108 and M-113 (derived text; the M-91 flag backlog, M-105), 7 Dec 2026 -->
+- Seller numbers (K5 and the seller list) use the 95,195 delivered orders that have one seller. The 1,275 delivered orders with several sellers (1.32%) are left out of them and kept in every other number (D-06).
+- The distance analysis covers 94,496 of the 96,470 delivered orders. 1,974 (2.05%) are left out: 1,275 with several sellers, 698 whose zip prefix is weak or has no location (159 of them in DF, where 8.32% of orders are left out) and 1 with an impossible distance (D-15 to D-18).
+- Review numbers (K8 to K10) use 95,635 delivered orders: 646 with no review and 189 whose reviews give different scores are left out (M-05, M-06, M-62).
+- The 6 canceled orders that have a delivered date are left out of every rate (D-08).
+- Overdue orders cannot be split by seller or category: 771 of the 2,961 have no items (M-89, M-113).
+- The monthly lines on page 1 show Jan 2017 to Aug 2018. 2016 (329 orders, 57 overdue, 3 late) and Sep-Oct 2018 (20 orders, 16 overdue) are counted in the cards but not drawn (M-90, M-103).

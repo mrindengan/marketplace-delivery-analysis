@@ -23,21 +23,6 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Delivered Orders"
-                }
-              },
-              "queryRef": "_Measures.Delivered Orders",
-              "nativeQueryRef": "Delivered Orders",
-              "format": "G"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "Late Orders"
                 }
               },
@@ -87,85 +72,49 @@
               },
               "queryRef": "_Measures.Overdue Rate",
               "nativeQueryRef": "Overdue Rate"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Orders"
+                        }
+                      },
+                      "Property": "order_id"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(Orders.order_id)",
+              "nativeQueryRef": "Count of order_id"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Date"
+                        }
+                      },
+                      "Property": "Date"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "Min(Date.Date)",
+              "nativeQueryRef": "Count of Date"
             }
           ]
         }
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e07cd72cfce2845addc8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Delivered Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "fb3904f8d0f4f5712693",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c8c5f5490c7f7ca84dc1",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Rate"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "abc1837746c18b65e2c7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Overdue Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f41ffa18d4d0c31443aa",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Overdue Rate"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

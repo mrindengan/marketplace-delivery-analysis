@@ -1,6 +1,6 @@
 # Data quality log
 
-AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim); updated on 5 Nov 2026 from D-24 and M-38 to M-40 and `sql/21` to `sql/23` and on 6 Nov 2026 from M-46 and `sql/29` (derived text). Source: psql queries on the `core` tables, typed 2026-10-30 and 2026-10-31 and saved in `sql/06_data_quality_checks.sql`. Each entry has the issue, the count, the decision and the KPI impact. The decisions are in `docs/decisions.md`.
+AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim); updated on 5 Nov 2026 from D-24 and M-38 to M-40 and `sql/21` to `sql/23` and on 6 Nov 2026 from M-46 and `sql/29` (derived text); rows from "Multi-seller delivered orders" down added on 7 Dec 2026 from D-06, D-08, D-15 to D-18, M-05, M-06, M-62, M-89, M-90, M-103, M-108 and M-113 (the M-91 flag backlog, M-105; derived text). Source: psql queries on the `core` tables, typed 2026-10-30 and 2026-10-31 and saved in `sql/06_data_quality_checks.sql`. Each entry has the issue, the count, the decision and the KPI impact. The decisions are in `docs/decisions.md`.
 
 | Issue | Count | Decision | KPI impact |
 |---|---|---|---|
@@ -23,5 +23,12 @@ AI-drafted from D-12 to D-14 and M-23 to M-27 (derived text, adds no new claim);
 | Delivered order with no carrier date | 1 of 96,470 delivered orders | No journey time (M-32); "cannot split" in the seller-late split (D-24) | 1 late order is not split |
 | `review_id` shared by several orders | 789 IDs on 1,603 rows (814 extra rows); same score on every row; all belong to one person | Keep all rows (M-27); each order keeps its own review row (M-15, M-06) | Negligible for K8 to K10 |
 | Products with no category (they also have no name length, description length or photos) | 610 of 32,951 products, all sold; 1,603 of 112,650 order items (1.4%) in 1,451 orders | Show them as one extra group, "Uncategorised", with its size next to it (D-14) | None in K1 to K10; affects the Step 5 category breakdown |
+| Multi-seller delivered orders | 1,275 of 96,470 delivered orders (1.32%) | Left out of the seller KPIs (D-06) and of the distance analysis (D-15); kept in the state, category and overall numbers | K5 and the page 3 seller list cover the 95,195 one-seller orders |
+| Delivered orders left out of the distance analysis | 1,974 of 96,470 (2.05%): 1,275 multi-seller (D-15), 698 with a weak or unplaced zip prefix (D-16; among them 159 DF orders, D-17), 1 impossible distance (D-18) | Left out of the distance analysis only; the count is shown wherever distance results appear (M-108) | Distance bands cover 94,496 orders; DF has 8.32% of its orders left out |
+| Delivered orders with no review | 646 (about 0.67%) | Left out of the review KPIs (M-05, M-08) | K8 to K10 use 95,635 delivered orders |
+| Delivered orders whose reviews give different scores | 189 (202 over all statuses) | Left out of the review KPIs (M-06, M-62) | Under 0.01 stars on K8 |
+| Canceled orders with a delivered date | 6 | Left out of every rate (D-08) | None visible |
+| Overdue orders with no items | 771 of the 2,961 overdue orders (775 orders have no items in all; M-89) | Kept in K4; overdue cannot be split by seller or category (M-113) | K4 counts all 2,961 |
+| Months not drawn on the page 1 lines | 2016: 329 orders (57 overdue, 3 late); Sep-Oct 2018: 20 orders (16 overdue) | Counted in the cards, not drawn on the lines (M-90, M-103) | The page 1 footer names both |
 
 The two problem groups do not overlap: 1,382 orders in total, 1.4% of 99,441 (D-12).

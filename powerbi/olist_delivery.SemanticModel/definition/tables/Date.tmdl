@@ -61,11 +61,11 @@ table Date
 	partition Date = calculated
 		mode: import
 		source =
-				
+				// Range: every order, any status, so the slicer never drops orders (M-100)
 				VAR first_purchase =
-				    MINX(FILTER(Orders, Orders[is_delivered]), Orders[purchase_date])
+				    MINX(Orders, Orders[purchase_date])
 				VAR last_purchase =
-				    MAXX(FILTER(Orders, Orders[is_delivered]), Orders[purchase_date])
+				    MAXX(Orders, Orders[purchase_date])
 				VAR first_month_start =
 				    DATE(YEAR(first_purchase), MONTH(first_purchase), 1)
 				VAR last_month_end =
