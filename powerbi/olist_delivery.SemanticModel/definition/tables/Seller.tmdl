@@ -1,0 +1,57 @@
+table Seller
+	lineageTag: ccab5bfc-2f40-4d9e-a1c8-e644f484d25c
+
+	column seller_id
+		dataType: string
+		lineageTag: 58b2fa83-31a5-4275-b69b-ca9d7de9adc4
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: bf0247d1-eb41-4dc0-8763-3906ec32446f
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_ranked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 416530c6-aa87-4036-bfe7-b85fca58377b
+		summarizeBy: none
+		sourceColumn: is_ranked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_rate
+		dataType: int64
+		formatString: 0
+		lineageTag: b15b7ceb-d620-4c87-b6c9-ebecf086ec41
+		summarizeBy: none
+		sourceColumn: rank_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c44b202-3bbc-4640-9205-d804990bf95e
+		summarizeBy: none
+		sourceColumn: rank_late
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Seller = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_seller = Source{[Schema="core",Item="v_seller"]}[Data]
+				in
+				    core_v_seller
+
+	changedProperty = Name
+

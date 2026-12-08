@@ -11,3 +11,11 @@ relationship 80b2b4ba-84ee-4188-26ab-d10eaf790d9d
 	fromColumn: Orders.purchase_date
 	toColumn: Date.Date
 
+relationship a8f9201a-cf6f-fa99-9e35-6a54323aabe9
+	fromColumn: 'Order categories'.category
+	toColumn: Category.category
+
+relationship 7b43deed-7ae3-8a46-3cfa-5404fa64cc2b
+	fromColumn: Orders.seller_id
+	toColumn: Seller.seller_id
+

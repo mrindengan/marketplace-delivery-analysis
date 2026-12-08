@@ -141,6 +141,68 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
+	column delivery_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8acc425c-ef23-4d83-a395-531b3c116f5e
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column promised_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d985347-7d04-494f-9617-314350b4d508
+		summarizeBy: sum
+		sourceColumn: promised_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_late
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f79565c-8863-4aca-b91d-b5dbf030ace2
+		summarizeBy: sum
+		sourceColumn: days_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column km
+		dataType: double
+		lineageTag: 539e6439-999e-42fa-a3b3-7bef73fdaa5d
+		summarizeBy: sum
+		sourceColumn: km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column distance_band
+		dataType: string
+		lineageTag: aedbbd52-c954-4e05-9a41-e1d7f58e2c50
+		summarizeBy: none
+		sourceColumn: distance_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column d24_group
+		dataType: string
+		lineageTag: a594694c-07b1-435c-94b3-4272a20f327e
+		summarizeBy: none
+		sourceColumn: d24_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_late_clock
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 993ebce6-7113-47e4-bb68-1d2f4bd56ddc
+		summarizeBy: none
+		sourceColumn: seller_late_clock
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Orders = m
 		mode: import
 		source =

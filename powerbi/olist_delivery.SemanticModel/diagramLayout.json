@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 244,
         "y": 0
       },
       "nodes": [
@@ -36,8 +36,8 @@
         },
         {
           "location": {
-            "x": 634.76164094123874,
-            "y": 229.76627729433557
+            "x": 652.76164094123874,
+            "y": 394.76627729433557
           },
           "nodeIndex": "_Measures",
           "nodeLineageTag": "00f46361-eea0-4c73-b292-9741552fb38d",
@@ -66,6 +66,32 @@
             "y": 0
           },
           "nodeIndex": "Date",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1021.3616394153598,
+            "y": 0
+          },
+          "nodeIndex": "Category",
+          "nodeLineageTag": "0a3da8db-638b-48df-b40c-7512ef7a7dba",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 663.16165772590671,
+            "y": 157.5
+          },
+          "nodeIndex": "Seller",
+          "nodeLineageTag": "ccab5bfc-2f40-4d9e-a1c8-e644f484d25c",
           "size": {
             "height": 200,
             "width": 234

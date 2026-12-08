@@ -1,0 +1,22 @@
+table Category
+	lineageTag: 0a3da8db-638b-48df-b40c-7512ef7a7dba
+
+	column category
+		dataType: string
+		lineageTag: 667dbda8-60aa-4118-aad1-bf250c97d2f5
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_category = Source{[Schema="core",Item="v_category"]}[Data]
+				in
+				    core_v_category
+
+	changedProperty = Name
+

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "916a95bba88528c8024d",
   "position": {
-    "x": 959,
-    "y": 280,
+    "x": 0,
+    "y": 672,
     "z": 2000,
-    "height": 800,
-    "width": 961,
+    "height": 408,
+    "width": 960,
     "tabOrder": 2000
   },
   "visual": {
@@ -93,5 +93,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "4c66b322895855f555e8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "YearMonth"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "798d3d6042daba27dc74",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Overdue Orders"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

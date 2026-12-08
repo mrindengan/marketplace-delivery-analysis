@@ -3,10 +3,10 @@
   "name": "39ccd43fc1fee75d4cc2",
   "position": {
     "x": 0,
-    "y": 279.07055967977743,
+    "y": 288,
     "z": 1000,
-    "height": 800.58366808136145,
-    "width": 959.30504889923486,
+    "height": 384,
+    "width": 960,
     "tabOrder": 1000
   },
   "visual": {
@@ -93,5 +93,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "28249627eeec09ed5126",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Date"
+              }
+            },
+            "Property": "YearMonth"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0cacd5f988b506d1865b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Late Orders"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
