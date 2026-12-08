@@ -89,6 +89,34 @@
               },
               "queryRef": "_Measures.All Orders",
               "nativeQueryRef": "All Orders"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Delivery Days"
+                }
+              },
+              "queryRef": "_Measures.Median Delivery Days",
+              "nativeQueryRef": "Median Delivery Days"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Median Promised Days"
+                }
+              },
+              "queryRef": "_Measures.Median Promised Days",
+              "nativeQueryRef": "Median Promised Days"
             }
           ]
         },
@@ -494,104 +522,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "8622d39f008867dfb45c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Date"
-              }
-            },
-            "Property": "YearMonth"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "6288db5b3835e37ab107",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Rate"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5b025c25457d45737dc8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "ca5833720675b1512560",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Delivered Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5756cf560592202d3520",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "All Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "32c5bf1a509a0c6975d0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Overdue Rate"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6c8e82021d8a549d8b70",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Overdue Orders"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

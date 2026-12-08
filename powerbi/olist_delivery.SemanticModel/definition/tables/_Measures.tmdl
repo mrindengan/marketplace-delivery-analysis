@@ -45,6 +45,88 @@ table _Measures
 		formatString: #,0
 		lineageTag: edf1d22b-96b1-4405-b14c-ed6d3dda5437
 
+	measure 'Median Delivery Days' = MEDIAN(Orders[delivery_days])
+		formatString: 0.0
+		lineageTag: aa907912-cbff-457d-bf43-7818127f0175
+
+	measure 'Median Promised Days' = MEDIAN(Orders[promised_days])
+		formatString: 0.0
+		lineageTag: ce2e7aeb-0f58-4c07-b676-9873b52c5b7b
+
+	measure 'Small Mark' = ```
+			
+			    IF(NOT ISBLANK([Delivered Orders]) && [Delivered Orders] < 100, "small")
+			```
+		lineageTag: bf23d1c0-c4ad-4dae-a17c-08d9b0b92344
+
+	measure 'Overall Late Rate' = ```
+			
+			    CALCULATE([Late Rate],
+			        REMOVEFILTERS(),
+			        VALUES('Date'[Date]))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: beacd5fd-59e6-40ee-92e5-23835d2681c4
+
+	measure 'Above Overall' = ```
+			
+			    IF(NOT ISBLANK([Late Rate]),
+			    IF([Late Rate] > [Overall Late Rate], 1, 0))
+			```
+		formatString: 0
+		lineageTag: b5327ee3-ad04-435e-ada9-8186eef49236
+
+	measure 'No Distance Orders' = CALCULATE([Delivered Orders], ISBLANK(Orders[distance_band]))
+		formatString: #,0
+		lineageTag: 7125b7ae-8e81-408b-b208-23dd9ce4246b
+
+	measure 'No Distance Note' = "Not drawn: " & FORMAT(COALESCE([No Distance Orders], 0), "#,0") & " delivered orders with no distance"
+		lineageTag: 37c6c609-0bd8-4ea7-b89c-14ce9635351f
+
+	measure 'Bar Label' = ```
+			
+			    IF(NOT ISBLANK([Delivered Orders]),
+			        FORMAT(COALESCE([Late Rate], 0), "0.00%")
+			        & " of " & FORMAT([Delivered Orders], "#,0")
+			        & IF([Small Mark] = "small", ", small"))
+			```
+		lineageTag: 6f4653c1-375d-4bcc-92ec-9c5bd6b00eb6
+
+	measure 'Multi Category Orders' = ```
+			
+			    COUNTROWS(
+			        FILTER(
+			            CALCULATETABLE(VALUES(Orders[order_id]), Orders[is_delivered] =
+			    TRUE()),
+			        CALCULATE(DISTINCTCOUNT('Order categories'[category])) > 1))
+			```
+		formatString: #,0
+		lineageTag: c1b0d55a-5556-40f6-ab7d-7762600af500
+
+	measure 'Category Note' = ```
+			
+			    FORMAT(COALESCE([Multi Category Orders], 0), "#,0") & " orders sit in several categories and count in each"
+			```
+		lineageTag: b17b023b-d53b-4545-a662-94a5c825a26e
+
+	measure 'Page 2 Question' = "Which states, categories and distances hold the " & FORMAT(COALESCE([Late Orders], 0), "#,0") & " late orders?"
+		lineageTag: d873a60e-6e38-410f-8531-bc149a1a76f6
+
+	measure 'Axis Max State' = 1.7 * MAXX(ALLSELECTED(State[customer_state]), [Late Orders])
+		lineageTag: 3cf4c943-5e0f-40f0-aac5-2763a129673c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Axis Max Category' = 1.35 * MAXX(ALLSELECTED(Category[category]), [Late Orders])
+		lineageTag: eb488bf5-bc4f-4e37-b898-74c25f8a8f7d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Axis Max Band' = 1.3 * MAXX(ALLSELECTED(Orders[distance_band]), [Late Orders])
+		lineageTag: 38ba15e6-705d-424d-9af4-e068e96749d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition _Measures = m
 		mode: import
 		source =

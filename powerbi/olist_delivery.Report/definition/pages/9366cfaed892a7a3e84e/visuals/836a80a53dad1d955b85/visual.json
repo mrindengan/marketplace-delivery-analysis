@@ -4,10 +4,10 @@
   "position": {
     "x": 960,
     "y": 624,
-    "z": 2002,
+    "z": 4000,
     "height": 456,
     "width": 960,
-    "tabOrder": 2002
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "tableEx",
@@ -90,51 +90,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c576105c4f70bfd6d2cc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Category"
-              }
-            },
-            "Property": "category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "24eb9d53d06cc874c38e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9721a2f70d453292bdbb",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Delivered Orders"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
