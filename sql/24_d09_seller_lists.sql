@@ -1,5 +1,6 @@
 -- Grain: input = one row per seller (CTE s); output = one row per minimum.
 -- Expected: more sellers ranked at 20 than at 30, more at 30 than at 50. Fails if 30 is not 615, or the order is not 20 > 30 > 50.
+-- Result: D-26 update and D-27 (the minimum stays at 30).
 WITH s AS (
     SELECT
         seller_id,

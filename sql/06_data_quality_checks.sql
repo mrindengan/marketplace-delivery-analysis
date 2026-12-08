@@ -196,7 +196,7 @@ SELECT
     COUNT(*) FILTER (WHERE price IS NULL OR freight_value IS NULL) AS missing
 FROM core.order_items;
 
--- ==== shipping_limit_date (Step 5 open item) ====
+-- ==== shipping_limit_date (D-24, M-38 to M-40) ====
 
 -- 10a. shipping_limit_date missing or before the purchase.
 -- Expected: 112650 | 0 | 0

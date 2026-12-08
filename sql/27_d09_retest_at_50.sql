@@ -1,5 +1,6 @@
 -- Grain: input = one row per seller per minimum (CTE top); output = one row per other minimum (40 and 70).
 -- Expected: n_in_ref is the same on both rows (the list at 50, 10 or more, ties included). Fails if the two rows differ. Counting rule (D-26): read n_missing_qualify against 3 (D-09), only after that.
+-- Result: D-26 update and D-27 (the minimum stays at 30).
 WITH s AS (
     SELECT
         seller_id,
