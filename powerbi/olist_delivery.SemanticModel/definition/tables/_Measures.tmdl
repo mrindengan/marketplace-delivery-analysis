@@ -83,13 +83,12 @@ table _Measures
 	measure 'No Distance Note' = "Not drawn: " & FORMAT(COALESCE([No Distance Orders], 0), "#,0") & " delivered orders with no distance"
 		lineageTag: 37c6c609-0bd8-4ea7-b89c-14ce9635351f
 
-	measure 'Bar Label' = ```
+	measure 'Bar Label' =
 			
-			    IF(NOT ISBLANK([Delivered Orders]),
-			        FORMAT(COALESCE([Late Rate], 0), "0.00%")
-			        & " of " & FORMAT([Delivered Orders], "#,0")
-			        & IF([Small Mark] = "small", ", small"))
-			```
+			IF(NOT ISBLANK([Delivered Orders]),
+			    "late, " & FORMAT(COALESCE([Late Rate], 0), "0.00%")
+			    & " of " & FORMAT([Delivered Orders], "#,0") & " delivered"
+			    & IF([Small Mark] = "small", " (small)"))
 		lineageTag: 6f4653c1-375d-4bcc-92ec-9c5bd6b00eb6
 
 	measure 'Multi Category Orders' = ```
@@ -126,6 +125,23 @@ table _Measures
 		lineageTag: 38ba15e6-705d-424d-9af4-e068e96749d4
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Colour Key' =
+			
+			"Dark blue bars: late rate above " & FORMAT([Overall Late Rate], "0.00%")
+			    & ", the rate of all delivered orders in the selected dates. (small): under 100 delivered orders."
+		lineageTag: ab371637-9fbf-4029-98bf-5a775a6928b6
+
+	measure 'Small Note' = IF([Small Mark] = "small", "under 100 orders")
+		lineageTag: c3efe652-ac51-4cb8-bf9e-34a30cb6f1a6
+
+	measure 'Late Orders Shown' = IF(NOT ISBLANK([Delivered Orders]), [Late Orders] + 0)
+		formatString: #,0
+		lineageTag: 1555b5ea-3031-4644-befc-3996e16be1fc
+
+	measure 'Late Rate Shown' = IF(NOT ISBLANK([Delivered Orders]), COALESCE([Late Rate], 0))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4fef1b59-6a9d-49a6-86e9-d2f940d27922
 
 	partition _Measures = m
 		mode: import

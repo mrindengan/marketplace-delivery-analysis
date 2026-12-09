@@ -205,5 +205,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fc18bbdc3cd8b41ac8d0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Page 2 Question"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
