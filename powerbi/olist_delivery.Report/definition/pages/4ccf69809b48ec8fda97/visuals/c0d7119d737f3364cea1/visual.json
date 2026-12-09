@@ -72,8 +72,8 @@
                 }
               },
               "queryRef": "_Measures.Delivered Orders",
-              "nativeQueryRef": "Delivered",
-              "displayName": "Delivered"
+              "nativeQueryRef": "Delivered orders",
+              "displayName": "Delivered orders"
             }
           ]
         }
@@ -104,6 +104,20 @@
               "expr": {
                 "Literal": {
                   "Value": "'growToFit'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -440,5 +454,65 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d8c369eb51ee0f7f5280",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Category"
+              }
+            },
+            "Property": "category_label"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0917e10a3abadec4395d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Late Orders Shown"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b86890daf28e96a81a9a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Late Rate Shown"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d1094a5e549d8323589e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Delivered Orders"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

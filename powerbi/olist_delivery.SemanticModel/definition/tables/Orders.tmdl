@@ -145,36 +145,36 @@ table Orders
 		dataType: int64
 		formatString: 0
 		lineageTag: 8acc425c-ef23-4d83-a395-531b3c116f5e
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: delivery_days
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column promised_days
 		dataType: int64
 		formatString: 0
 		lineageTag: 7d985347-7d04-494f-9617-314350b4d508
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: promised_days
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column days_late
 		dataType: int64
 		formatString: 0
 		lineageTag: 6f79565c-8863-4aca-b91d-b5dbf030ace2
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: days_late
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column km
 		dataType: double
 		lineageTag: 539e6439-999e-42fa-a3b3-7bef73fdaa5d
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: km
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -210,10 +210,10 @@ table Orders
 		dataType: int64
 		formatString: 0
 		lineageTag: c896ed63-fc7a-4a40-b547-9cf10b579357
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: distance_band_order
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition Orders = m
 		mode: import

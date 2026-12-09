@@ -327,9 +327,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 3,
-                      "Percent": -0.25
+                    "Literal": {
+                      "Value": "'#333333'"
                     }
                   }
                 }

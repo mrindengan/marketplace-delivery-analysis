@@ -72,8 +72,8 @@
                 }
               },
               "queryRef": "_Measures.Delivered Orders",
-              "nativeQueryRef": "Delivered",
-              "displayName": "Delivered"
+              "nativeQueryRef": "Delivered orders",
+              "displayName": "Delivered orders"
             }
           ]
         }
@@ -104,6 +104,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'growToFit'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -392,13 +399,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "179.2653525810187D"
+                  "Value": "269.76367787339586D"
                 }
               }
             }
           },
           "selector": {
             "metadata": "_Measures.Late Orders Shown"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "97.80744112863273D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Late Rate Shown"
           }
         }
       ]

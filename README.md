@@ -70,3 +70,5 @@ Rejected rows: 0. Every CSV row loaded into `raw`, and every `raw` row into `cor
 - The 6 canceled orders that have a delivered date are left out of every rate (D-08).
 - Overdue orders cannot be split by seller or category: 771 of the 2,961 have no items (M-89, M-113).
 - The monthly lines on page 1 show Jan 2017 to Aug 2018. 2016 (329 orders, 57 overdue, 3 late) and Sep-Oct 2018 (20 orders, 16 overdue) are counted in the cards but not drawn (M-90, M-103).
+<!-- AI-drafted from M-140 and the run it records (derived text), 9 Dec 2026 -->
+- On page 2, places and categories with fewer than 100 delivered orders are shown and flagged with a grey Delivered cell, not left out of the tables: 3 of 27 states (188 orders, 10 late) and 22 of 74 categories (837 orders, 46 late) over the whole period. The test follows the Date slicer, so a one-month view flags more (Mar 2018: 16 of 27 states and 47 of 67 categories). A rate on so few orders is less reliable, so these rows are shown and flagged, not considered when places are compared; a small place can still show a red late rate, and the grey cell beside it is the caution (D-21, M-37, M-140, M-91).

@@ -1,91 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "4ccf69809b48ec8fda97",
-  "displayName": "Where lateness comes from",
+  "displayName": "Where late deliveries come from",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
   "visualInteractions": [
-    {
-      "source": "2083e98dc1f193d4d7eb",
-      "target": "f1c6f3ffa368b7f22670",
-      "type": "DataFilter"
-    },
-    {
-      "source": "f1c6f3ffa368b7f22670",
-      "target": "2083e98dc1f193d4d7eb",
-      "type": "DataFilter"
-    },
-    {
-      "source": "2083e98dc1f193d4d7eb",
-      "target": "c81c1e0cb59cd56b442a",
-      "type": "NoFilter"
-    },
-    {
-      "source": "2083e98dc1f193d4d7eb",
-      "target": "53e54157daa03e7da96a",
-      "type": "DataFilter"
-    },
-    {
-      "source": "53e54157daa03e7da96a",
-      "target": "2083e98dc1f193d4d7eb",
-      "type": "DataFilter"
-    },
-    {
-      "source": "53e54157daa03e7da96a",
-      "target": "f1c6f3ffa368b7f22670",
-      "type": "DataFilter"
-    },
-    {
-      "source": "f1c6f3ffa368b7f22670",
-      "target": "53e54157daa03e7da96a",
-      "type": "DataFilter"
-    },
-    {
-      "source": "53e54157daa03e7da96a",
-      "target": "c81c1e0cb59cd56b442a",
-      "type": "NoFilter"
-    },
-    {
-      "source": "f1c6f3ffa368b7f22670",
-      "target": "c81c1e0cb59cd56b442a",
-      "type": "NoFilter"
-    },
-    {
-      "source": "2083e98dc1f193d4d7eb",
-      "target": "c2f308e2e8450673d860",
-      "type": "NoFilter"
-    },
-    {
-      "source": "f1c6f3ffa368b7f22670",
-      "target": "c2f308e2e8450673d860",
-      "type": "NoFilter"
-    },
-    {
-      "source": "53e54157daa03e7da96a",
-      "target": "c2f308e2e8450673d860",
-      "type": "NoFilter"
-    },
-    {
-      "source": "a43ab69747d22f2fc559",
-      "target": "53e54157daa03e7da96a",
-      "type": "DataFilter"
-    },
-    {
-      "source": "a43ab69747d22f2fc559",
-      "target": "f1c6f3ffa368b7f22670",
-      "type": "DataFilter"
-    },
-    {
-      "source": "53e54157daa03e7da96a",
-      "target": "a43ab69747d22f2fc559",
-      "type": "DataFilter"
-    },
-    {
-      "source": "f1c6f3ffa368b7f22670",
-      "target": "a43ab69747d22f2fc559",
-      "type": "DataFilter"
-    },
     {
       "source": "a43ab69747d22f2fc559",
       "target": "c0d7119d737f3364cea1",

@@ -30,5 +30,6 @@ AI-drafted from D-06, D-08, D-12 to D-18, D-24, M-05, M-06, M-23 to M-27, M-38 t
 | Canceled orders with a delivered date | 6 | Left out of every rate (D-08) | None visible |
 | Overdue orders with no items | 771 of the 2,961 overdue orders (775 orders have no items in all; M-89) | Kept in K4; overdue cannot be split by seller or category (M-113) | K4 counts all 2,961 |
 | Months not drawn on the page 1 lines | 2016: 329 orders (57 overdue, 3 late); Sep-Oct 2018: 20 orders (16 overdue) | Counted in the cards, not drawn on the lines (M-90, M-103) | The page 1 footer names both |
+| Places and categories under 100 delivered orders (page 2) | Whole period: 3 of 27 states (188 orders, 10 late), 22 of 74 categories (837 orders, 46 late); Mar 2018: 16 of 27 states, 47 of 67 categories | Shown and flagged with a grey Delivered cell, not considered when places are compared (D-21, M-37, M-140) | No KPI changes; a late rate on a small base is less reliable and may show red |
 
 The two problem groups do not overlap: 1,382 orders in total, 1.4% of 99,441 (D-12).
