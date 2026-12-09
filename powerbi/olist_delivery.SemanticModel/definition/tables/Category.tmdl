@@ -9,6 +9,14 @@ table Category
 
 		annotation SummarizationSetBy = Automatic
 
+	column category_label
+		dataType: string
+		lineageTag: 3da4d2e7-234c-4195-8124-5d66b3904419
+		summarizeBy: none
+		sourceColumn: category_label
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Category = m
 		mode: import
 		source =
@@ -17,6 +25,4 @@ table Category
 				    core_v_category = Source{[Schema="core",Item="v_category"]}[Data]
 				in
 				    core_v_category
-
-	changedProperty = Name
 

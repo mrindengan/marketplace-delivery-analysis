@@ -53,5 +53,3 @@ table Seller
 				in
 				    core_v_seller
 
-	changedProperty = Name
-

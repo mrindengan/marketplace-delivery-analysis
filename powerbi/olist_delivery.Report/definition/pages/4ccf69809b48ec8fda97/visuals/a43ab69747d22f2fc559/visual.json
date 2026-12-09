@@ -4,10 +4,10 @@
   "position": {
     "x": 40,
     "y": 200,
-    "z": 7000,
-    "height": 840,
+    "z": 6000,
+    "height": 800,
     "width": 680,
-    "tabOrder": 7000
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -57,8 +57,8 @@
                 }
               },
               "queryRef": "_Measures.Late Rate Shown",
-              "nativeQueryRef": "Late rate ▲ above total",
-              "displayName": "Late rate ▲ above total"
+              "nativeQueryRef": "Late rate",
+              "displayName": "Late rate"
             },
             {
               "field": {
@@ -74,21 +74,6 @@
               "queryRef": "_Measures.Delivered Orders",
               "nativeQueryRef": "Delivered",
               "displayName": "Delivered"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Small Note"
-                }
-              },
-              "queryRef": "_Measures.Small Note",
-              "nativeQueryRef": "Note",
-              "displayName": "Note"
             }
           ]
         }
@@ -154,7 +139,7 @@
                   "color": {
                     "expr": {
                       "Literal": {
-                        "Value": "'#A0A0A0'"
+                        "Value": "'#5B8DB8'"
                       }
                     }
                   }
@@ -208,59 +193,78 @@
           "selector": {
             "metadata": "_Measures.Late Orders Shown"
           }
+        },
+        {
+          "properties": {
+            "styleTotal": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "null"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Delivered Orders"
+          }
         }
       ],
       "values": [
         {
           "properties": {
-            "icon": {
-              "kind": "Icon",
-              "layout": {
-                "expr": {
-                  "Literal": {
-                    "Value": "'After'"
-                  }
-                }
-              },
-              "verticalAlignment": {
-                "expr": {
-                  "Literal": {
-                    "Value": "'Top'"
-                  }
-                }
-              },
-              "value": {
-                "expr": {
-                  "Conditional": {
-                    "Cases": [
-                      {
-                        "Condition": {
-                          "Comparison": {
-                            "ComparisonKind": 0,
-                            "Left": {
-                              "Measure": {
-                                "Expression": {
-                                  "SourceRef": {
-                                    "Entity": "_Measures"
-                                  }
-                                },
-                                "Property": "Above Overall"
-                              }
-                            },
-                            "Right": {
-                              "Literal": {
-                                "Value": "1D"
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "Comparison": {
+                              "ComparisonKind": 0,
+                              "Left": {
+                                "Measure": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "_Measures"
+                                    }
+                                  },
+                                  "Property": "Above Overall"
+                                }
+                              },
+                              "Right": {
+                                "Literal": {
+                                  "Value": "1D"
+                                }
                               }
                             }
-                          }
-                        },
-                        "Value": {
-                          "Literal": {
-                            "Value": "'SignMedium'"
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#F7C1C1'"
+                            }
                           }
                         }
-                      }
-                    ]
+                      ]
+                    }
                   }
                 }
               }
@@ -275,6 +279,126 @@
               }
             ],
             "metadata": "_Measures.Late Rate Shown"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Conditional": {
+                      "Cases": [
+                        {
+                          "Condition": {
+                            "And": {
+                              "Left": {
+                                "Comparison": {
+                                  "ComparisonKind": 2,
+                                  "Left": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "_Measures"
+                                        }
+                                      },
+                                      "Property": "Delivered Orders"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "0D"
+                                    }
+                                  }
+                                }
+                              },
+                              "Right": {
+                                "Comparison": {
+                                  "ComparisonKind": 3,
+                                  "Left": {
+                                    "Measure": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Entity": "_Measures"
+                                        }
+                                      },
+                                      "Property": "Delivered Orders"
+                                    }
+                                  },
+                                  "Right": {
+                                    "Literal": {
+                                      "Value": "100D"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "Value": {
+                            "Literal": {
+                              "Value": "'#E0E0E0'"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.Delivered Orders"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "label": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All delivered orders'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "109.53464109806816D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "State.customer_state"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "179.2653525810187D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Late Orders Shown"
           }
         }
       ]
@@ -316,79 +440,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "bfce57a316407fda1ca2",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "State"
-              }
-            },
-            "Property": "customer_state"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "412e352296a573df4348",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Delivered Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6711793e7f8ec8322c48",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Small Note"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "197cd52ad9e2f48be87d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Orders Shown"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "1eb5466da09ff1ee4b07",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Late Rate Shown"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

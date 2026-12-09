@@ -132,9 +132,6 @@ table _Measures
 			    & ", the rate of all delivered orders in the selected dates. (small): under 100 delivered orders."
 		lineageTag: ab371637-9fbf-4029-98bf-5a775a6928b6
 
-	measure 'Small Note' = IF([Small Mark] = "small", "under 100 orders")
-		lineageTag: c3efe652-ac51-4cb8-bf9e-34a30cb6f1a6
-
 	measure 'Late Orders Shown' = IF(NOT ISBLANK([Delivered Orders]), [Late Orders] + 0)
 		formatString: #,0
 		lineageTag: 1555b5ea-3031-4644-befc-3996e16be1fc
@@ -142,6 +139,12 @@ table _Measures
 	measure 'Late Rate Shown' = IF(NOT ISBLANK([Delivered Orders]), COALESCE([Late Rate], 0))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4fef1b59-6a9d-49a6-86e9-d2f940d27922
+
+	measure 'Rate Flag' =
+			// 2 = small base (grey), 1 = above overall (red), blank = no colour (M-140).
+			    IF(NOT ISBLANK([Delivered Orders]), IF([Small Mark] = "small", 2, [Above Overall]))
+		formatString: 0
+		lineageTag: 90f2897e-1c9f-4eda-8c67-3ee95b9a44b1
 
 	partition _Measures = m
 		mode: import

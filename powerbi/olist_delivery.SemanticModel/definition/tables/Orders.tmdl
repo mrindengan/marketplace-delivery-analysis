@@ -183,6 +183,9 @@ table Orders
 		lineageTag: aedbbd52-c954-4e05-9a41-e1d7f58e2c50
 		summarizeBy: none
 		sourceColumn: distance_band
+		sortByColumn: distance_band_order
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 
@@ -200,6 +203,15 @@ table Orders
 		lineageTag: 993ebce6-7113-47e4-bb68-1d2f4bd56ddc
 		summarizeBy: none
 		sourceColumn: seller_late_clock
+
+		annotation SummarizationSetBy = Automatic
+
+	column distance_band_order
+		dataType: int64
+		formatString: 0
+		lineageTag: c896ed63-fc7a-4a40-b547-9cf10b579357
+		summarizeBy: sum
+		sourceColumn: distance_band_order
 
 		annotation SummarizationSetBy = Automatic
 
