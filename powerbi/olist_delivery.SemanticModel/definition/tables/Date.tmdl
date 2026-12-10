@@ -4,13 +4,15 @@ table Date
 
 	column Date
 		isKey
-		formatString: General Date
+		formatString: dd/mm/yyyy
 		lineageTag: c2711fb9-df13-445f-bb46-4ab8b4afb47a
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
 
 		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
 
 	column Year
 		formatString: 0

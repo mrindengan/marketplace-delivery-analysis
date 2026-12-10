@@ -40,7 +40,7 @@ table _Measures
 
 	measure 'All Orders' =
 			
-			// Every row of Sales, any status: the base of a rate
+			// Every row of Orders, any status: the base of Overdue Rate
 			COUNTROWS(Orders)
 		formatString: #,0
 		lineageTag: edf1d22b-96b1-4405-b14c-ed6d3dda5437
@@ -52,12 +52,6 @@ table _Measures
 	measure 'Median Promised Days' = MEDIAN(Orders[promised_days])
 		formatString: 0.0
 		lineageTag: ce2e7aeb-0f58-4c07-b676-9873b52c5b7b
-
-	measure 'Small Mark' = ```
-			
-			    IF(NOT ISBLANK([Delivered Orders]) && [Delivered Orders] < 100, "small")
-			```
-		lineageTag: bf23d1c0-c4ad-4dae-a17c-08d9b0b92344
 
 	measure 'Overall Late Rate' = ```
 			
@@ -110,12 +104,6 @@ table _Measures
 	measure 'Late Rate Shown' = IF(NOT ISBLANK([Delivered Orders]), COALESCE([Late Rate], 0))
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4fef1b59-6a9d-49a6-86e9-d2f940d27922
-
-	measure 'Rate Flag' =
-			// 2 = small base (grey), 1 = above overall (red), blank = no colour (M-140).
-			    IF(NOT ISBLANK([Delivered Orders]), IF([Small Mark] = "small", 2, [Above Overall]))
-		formatString: 0
-		lineageTag: 90f2897e-1c9f-4eda-8c67-3ee95b9a44b1
 
 	measure 'Page 3 Question' = "Which sellers hold the most late orders?"
 		lineageTag: 8745ed5f-ef56-4b72-9326-882f1c3d2b9d

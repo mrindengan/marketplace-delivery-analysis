@@ -94,50 +94,11 @@ table Orders
 
 		annotation SummarizationSetBy = Automatic
 
-	column is_one_seller
-		dataType: boolean
-		isHidden
-		formatString: """TRUE"";""TRUE"";""FALSE"""
-		lineageTag: a4ee9da8-9811-46d0-9e82-362026c225c1
-		summarizeBy: none
-		sourceColumn: is_one_seller
-
-		changedProperty = IsHidden
-
-		annotation SummarizationSetBy = Automatic
-
 	column seller_id
 		dataType: string
 		lineageTag: 74a732c6-0a1b-460a-80d2-602df412b8ed
 		summarizeBy: none
 		sourceColumn: seller_id
-
-		annotation SummarizationSetBy = Automatic
-
-	column due
-		dataType: dateTime
-		formatString: General Date
-		lineageTag: 321d2690-2199-4953-ae22-92db529b93b9
-		summarizeBy: none
-		sourceColumn: due
-
-		annotation SummarizationSetBy = Automatic
-
-	column order_approved_at
-		dataType: dateTime
-		formatString: General Date
-		lineageTag: cced0b6d-4805-413b-bbc7-3af10ba9b30a
-		summarizeBy: none
-		sourceColumn: order_approved_at
-
-		annotation SummarizationSetBy = Automatic
-
-	column order_delivered_carrier_date
-		dataType: dateTime
-		formatString: General Date
-		lineageTag: 2a04811a-0695-46d5-938b-f329e9d316e1
-		summarizeBy: none
-		sourceColumn: order_delivered_carrier_date
 
 		annotation SummarizationSetBy = Automatic
 
@@ -167,16 +128,6 @@ table Orders
 		sourceColumn: days_late
 
 		annotation SummarizationSetBy = User
-
-	column km
-		dataType: double
-		lineageTag: 539e6439-999e-42fa-a3b3-7bef73fdaa5d
-		summarizeBy: none
-		sourceColumn: km
-
-		annotation SummarizationSetBy = User
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column distance_band
 		dataType: string
@@ -220,9 +171,10 @@ table Orders
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
-				    core_v_order_fact = Source{[Schema="core",Item="v_order_fact"]}[Data]
+				    core_v_order_fact = Source{[Schema="core",Item="v_order_fact"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(core_v_order_fact,{"is_one_seller", "due", "order_approved_at", "order_delivered_carrier_date", "km"})
 				in
-				    core_v_order_fact
+				    #"Removed Columns"
 
 	annotation PBI_ResultType = Table
 

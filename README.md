@@ -1,6 +1,6 @@
 # Late deliveries, unhappy customers (Olist)
 
-*Work in progress: Steps 1 to 5 done, Step 6 (Power BI) under way; findings come at Step 9.*
+*Work in progress: Steps 1 to 6 done (the Power BI dashboard is built and checked against SQL); findings come at Step 9.*
 
 ## Data load and reconciliation
 
@@ -42,6 +42,25 @@ Counts at three points: the source CSV (PowerShell `Import-Csv`), `raw` (psql `\
 | geolocation | none | 1,000,163 | 1,000,163 | 1,000,163 | 19,015 distinct zip prefixes, so the prefix repeats |
 
 Rejected rows: 0. Every CSV row loaded into `raw`, and every `raw` row into `core`. The only difference is the 2 translation rows added by hand.
+
+### Power BI against SQL (Step 6)
+<!-- AI-drafted from M-116, M-117 update and the 10 Dec 2026 runs (derived text) -->
+The dashboard's KPIs and the row count of every imported table, compared with SQL over the whole period. SQL values from the files named; Power BI values from one DAX query in DAX query view (no slicer), run 10 Dec 2026 and saved in the project as [`powerbi/olist_delivery.SemanticModel/DAXQueries/Query 1.dax`](<powerbi/olist_delivery.SemanticModel/DAXQueries/Query 1.dax>). The page controls (slicer, clicks, sorting) are tested separately in [`docs/pbi_test_table.md`](docs/pbi_test_table.md) (16 rows, all match or explained).
+
+| KPI or table | SQL value | SQL source | Power BI value | Match |
+|---|---|---|---|---|
+| K2 late rate | 6,534 of 96,470 = 6.77% | `sql/kpi_01_late_orders.sql` | 6,534 of 96,470 = 6.77% | yes |
+| K4 overdue rate | 2,961 of 99,441 = 2.98% | `sql/kpi_02_overdue_g2.sql` (month rows added up) | 2,961 of 99,441 = 2.98% | yes |
+| K5 seller late rate (615 ranked sellers) | 5,436 of 79,176 = 6.87% | `sql/kpi_03_seller_late_rate.sql` | 5,436 of 79,176 = 6.87% | yes |
+| K6 delivery time (median days) | 10 | `sql/kpi_04_delivery_time.sql` | 10.0 | yes |
+| `Orders` rows | 99,441 | `sql/49_pbi_row_counts.sql` | 99,441 | yes |
+| `State` rows | 27 | `sql/49_pbi_row_counts.sql` | 27 | yes |
+| `Order categories` rows | 97,268 | `sql/49_pbi_row_counts.sql` | 97,268 | yes |
+| `Category` rows | 74 | `sql/49_pbi_row_counts.sql` | 74 | yes |
+| `Seller` rows | 2,948 | `sql/49_pbi_row_counts.sql` | 2,948 | yes |
+| `Date` range (built in Power BI) | 2016-09-01 to 2018-10-31, 791 days | `sql/49_pbi_row_counts.sql` Query 2 | 2016-09-01 to 2018-10-31, 791 days | yes |
+
+The review KPI that the Step 7 what-if will use (K9 or K10) is added to this table at Step 7 (M-116).
 
 ### Foreign keys (7)
 `order_items.order_id` to `orders`; `order_items.seller_id` to `sellers`; `order_items.product_id` to `products`; `orders.customer_id` to `customers`; `reviews.order_id` to `orders`; `payments.order_id` to `orders`; `products.product_category_name` to `category_translation`. A foreign key ignores NULLs, so the 610 products with no category do not break the last one. Geolocation has no key and no foreign key, because a repeated prefix can neither identify a row nor be a parent.

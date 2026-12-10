@@ -1,0 +1,21 @@
+EVALUATE
+{
+    ("K2 late orders", FORMAT([Late Orders], "#,0")),
+    ("K2 delivered orders", FORMAT([Delivered Orders], "#,0")),
+    ("K2 late rate", FORMAT([Late Rate], "0.00%")),
+    ("K4 overdue orders", FORMAT([Overdue Orders], "#,0")),
+    ("K4 all orders", FORMAT([All Orders], "#,0")),
+    ("K4 overdue rate", FORMAT([Overdue Rate], "0.00%")),
+    ("K5 ranked late orders", FORMAT(CALCULATE([Late Orders], Seller[is_ranked] = TRUE()), "#,0")),
+    ("K5 ranked delivered", FORMAT(CALCULATE([Delivered Orders], Seller[is_ranked] = TRUE()), "#,0")),
+    ("K5 ranked late rate", FORMAT(CALCULATE([Late Rate], Seller[is_ranked] = TRUE()), "0.00%")),
+    ("K6 median delivery days", FORMAT([Median Delivery Days], "0.0")),
+    ("Rows Orders", FORMAT(COUNTROWS(Orders), "#,0")),
+    ("Rows State", FORMAT(COUNTROWS(State), "#,0")),
+    ("Rows Order categories", FORMAT(COUNTROWS('Order categories'), "#,0")),
+    ("Rows Category", FORMAT(COUNTROWS(Category), "#,0")),
+    ("Rows Seller", FORMAT(COUNTROWS(Seller), "#,0")),
+    ("Date first day", FORMAT(MIN('Date'[Date]), "yyyy-mm-dd")),
+    ("Date last day", FORMAT(MAX('Date'[Date]), "yyyy-mm-dd")),
+    ("Rows Date", FORMAT(COUNTROWS('Date'), "#,0"))
+}

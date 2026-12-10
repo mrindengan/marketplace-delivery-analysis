@@ -26,30 +26,13 @@ table Seller
 
 		annotation SummarizationSetBy = Automatic
 
-	column rank_rate
-		dataType: int64
-		formatString: 0
-		lineageTag: b15b7ceb-d620-4c87-b6c9-ebecf086ec41
-		summarizeBy: none
-		sourceColumn: rank_rate
-
-		annotation SummarizationSetBy = Automatic
-
-	column rank_late
-		dataType: int64
-		formatString: 0
-		lineageTag: 1c44b202-3bbc-4640-9205-d804990bf95e
-		summarizeBy: none
-		sourceColumn: rank_late
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Seller = m
 		mode: import
 		source =
 				let
 				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
-				    core_v_seller = Source{[Schema="core",Item="v_seller"]}[Data]
+				    core_v_seller = Source{[Schema="core",Item="v_seller"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(core_v_seller,{"rank_late", "rank_rate"})
 				in
-				    core_v_seller
+				    #"Removed Columns"
 
