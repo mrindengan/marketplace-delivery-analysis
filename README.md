@@ -45,7 +45,7 @@ Rejected rows: 0. Every CSV row loaded into `raw`, and every `raw` row into `cor
 
 ### Power BI against SQL (Step 6)
 <!-- AI-drafted from M-116, M-117 update and the 10 Dec 2026 runs (derived text) -->
-The dashboard's KPIs and the row count of every imported table, compared with SQL over the whole period. SQL values from the files named; Power BI values from one DAX query in DAX query view (no slicer), run 10 Dec 2026 and saved in the project as [`powerbi/olist_delivery.SemanticModel/DAXQueries/Query 1.dax`](<powerbi/olist_delivery.SemanticModel/DAXQueries/Query 1.dax>). The page controls (slicer, clicks, sorting) are tested separately in [`docs/pbi_test_table.md`](docs/pbi_test_table.md) (16 rows, all match or explained).
+The dashboard's KPIs and the row count of every imported table, compared with SQL over the whole period. SQL values from the files named; Power BI values from one DAX query in DAX query view (no slicer), run 10 Dec 2026 and saved in the project as [`powerbi/olist_delivery.SemanticModel/DAXQueries/Step 6 reconciliation.dax`](<powerbi/olist_delivery.SemanticModel/DAXQueries/Step 6 reconciliation.dax>). The page controls (slicer, clicks, sorting) are tested separately in [`docs/pbi_test_table.md`](docs/pbi_test_table.md) (16 rows, all match or explained).
 
 | KPI or table | SQL value | SQL source | Power BI value | Match |
 |---|---|---|---|---|
