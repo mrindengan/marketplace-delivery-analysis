@@ -1,0 +1,58 @@
+table Lever
+	lineageTag: 050aed72-b077-4092-a573-ecc2b706f0d5
+
+	column lever
+		dataType: string
+		lineageTag: da7d0cd4-9d66-4885-95df-f09763272da9
+		summarizeBy: none
+		sourceColumn: lever
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_groups
+		dataType: int64
+		formatString: 0
+		lineageTag: 67297152-f45d-4aa1-8293-635f5ffed967
+		summarizeBy: none
+		sourceColumn: n_groups
+
+		annotation SummarizationSetBy = User
+
+	column n_above
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c1ac377-9fad-493b-bcfe-9c87fb52f8cb
+		summarizeBy: none
+		sourceColumn: n_above
+
+		annotation SummarizationSetBy = User
+
+	column median_late_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 80d214f0-c3cb-4583-a7bc-01d9d2ac7c4f
+		summarizeBy: none
+		sourceColumn: median_late_rate
+
+		annotation SummarizationSetBy = User
+
+	column late_orders_removed
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9210b358-17af-48f8-8629-53c508250964
+		summarizeBy: none
+		sourceColumn: late_orders_removed
+
+		annotation SummarizationSetBy = User
+
+	partition Lever = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "portfolio_test"),
+				    core_v_lever_order = Source{[Schema="core",Item="v_lever_order"]}[Data]
+				in
+				    core_v_lever_order
+
+	changedProperty = Name
+

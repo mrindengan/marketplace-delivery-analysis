@@ -105,7 +105,7 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 4fef1b59-6a9d-49a6-86e9-d2f940d27922
 
-	measure 'Page 3 Question' = "Which sellers hold the most late orders?"
+	measure 'Page 3 Question' = "Which lever holds the most late orders to fix, and which sellers come first?"
 		lineageTag: 8745ed5f-ef56-4b72-9326-882f1c3d2b9d
 
 	measure 'Seller Late Day' =
@@ -132,6 +132,22 @@ table _Measures
 			& " sellers with at least 30 delivered orders are listed; "
 			& FORMAT(CALCULATE(COUNTROWS(Seller), ALL(Seller), Seller[is_ranked] = FALSE()), "#,0") & " with fewer are not."
 		lineageTag: 030a5eee-c4ab-4a47-a68d-429186125fee
+
+	measure '1-2 Star Share' = ```
+			
+			    // Share of scored delivered orders with a 1 or 2 star review (K9, M-05, M-06)
+			    VAR bad_reviews =
+			        CALCULATE(
+			            COUNTROWS(Orders),
+			            Orders[review_group] = "usable",
+			            Orders[review_score] <= 2
+			        )
+			    VAR scored =
+			        CALCULATE(COUNTROWS(Orders), Orders[review_group] = "usable")
+			    RETURN DIVIDE(bad_reviews, scored)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0b9fe55c-9224-4536-8af6-e9af022c26ef
 
 	partition _Measures = m
 		mode: import

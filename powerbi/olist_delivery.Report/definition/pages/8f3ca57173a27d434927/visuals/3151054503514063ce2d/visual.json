@@ -1,0 +1,90 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3151054503514063ce2d",
+  "position": {
+    "x": 1000,
+    "y": 200,
+    "z": 2003,
+    "height": 296,
+    "width": 880,
+    "tabOrder": 2003
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "If the top 33 late-contributing sellers reached the median seller late rate (5.56%), the overall late rate would fall from 6.77% to 6.06%, and the share of 1-2 star reviews would fall by about 0.38 percentage points if the observed review gap held (0.11 if only reviews written after arrival count). 17.9% of these sellers' late orders were their own late hand-overs to the carrier, and 5 of the 33 are already under the median. Association-based, not causal.",
+                    "textStyle": {
+                      "fontSize": "16pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Whole period. Why 33: every ranked seller with more than 29 late orders, the first 33 rows of the list below. The median (5.56%) is a stricter bar than the pooled rate of the same 615 sellers (6.87%). Arithmetic and assumptions: docs/step7_whatif.xlsx.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#666666"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What-if: the top 33 sellers at the median seller late rate'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

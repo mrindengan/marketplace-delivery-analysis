@@ -97,6 +97,18 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1305.3616394153598,
+            "y": 149.38313864716778
+          },
+          "nodeIndex": "Lever",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

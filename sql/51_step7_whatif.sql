@@ -6,6 +6,9 @@
 --   gap_g2_pts 15.84 (sql/50 query 2: 25.0768 - 9.2319; 15.85 from the rounded 25.08 - 9.23). Fails if any differs.
 --   New, no expected value (first run 2026-12-16): saved 692.4, rate_after_pct 6.06, own_share_pct 17.9;
 --   moved 674.81, fall_g1_pts 0.38, fall_g2_pts 0.11.
+--   Inputs for the spreadsheet tab (docs/step7_whatif.xlsx, M-160, M-161): n_delivered 96,470 and n_late 6,534
+--   (sql/kpi_01); n_late_scored 6,368 and n_scored 95,635 (6,368 late + 89,267 on time; sql/50 query 2, D-33, M-158).
+--   Fails if any differs.
 -- Step 7 what-if (plan line 44). Part A: if the top 33 late-contributing sellers reached the median seller late rate,
 --   how far would the overall late rate fall? Part B: by how many percentage points would the share of 1-2 star reviews
 --   (K9) fall if the observed review gap held? Association-based, not causal (D-03).
@@ -106,6 +109,8 @@ rev AS (
 --   k9_late, k9_on and k9_after are K9 in percent for late, on-time and late reviewed after arrival (D-33).
 rv AS (
     SELECT
+        -- n_delivered = every delivered order, reviewed or not (the base of the late rate, K2).
+        COUNT(*) AS n_delivered,
         COUNT(*) FILTER (WHERE o.is_late) AS n_late,
         COUNT(*) FILTER (WHERE o.is_late AND r.lo = r.hi) AS n_late_scored,
         COUNT(*) FILTER (WHERE r.lo = r.hi) AS n_scored,
@@ -147,7 +152,12 @@ SELECT
     ROUND(k9_late - k9_on, 2) AS gap_g1_pts,
     ROUND(k9_after - k9_on, 2) AS gap_g2_pts,
     ROUND(moved * (k9_late - k9_on) / n_scored, 2) AS fall_g1_pts,
-    ROUND(moved * (k9_after - k9_on) / n_scored, 2) AS fall_g2_pts
+    ROUND(moved * (k9_after - k9_on) / n_scored, 2) AS fall_g2_pts,
+    -- Inputs for the spreadsheet tab (M-160, M-161): the four counts its arithmetic needs.
+    n_delivered,
+    n_late,
+    n_late_scored,
+    n_scored
 FROM e;
 
 -- Part C: one rule for all three levers (D-34): the late orders that go away if every group above its lever's

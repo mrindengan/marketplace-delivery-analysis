@@ -2438,16 +2438,6 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.485
 			          }
-			        },
-			        {
-			          "Delivered": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4966,6 +4956,703 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "entity__measure.seller_list_note": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Seller List Note"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "seller list note": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "note": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "list note": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "seller chronology note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "chronology note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "seller directory note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "seller catalog note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "seller catalogue note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "seller inventory note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "seller record note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "directory note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "catalog note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "catalogue note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        }
+			      ]
+			    },
+			    "lever": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Lever"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lever": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "device": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "pedal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "control": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "treadle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "handle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "knob": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "switch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ]
+			    },
+			    "lever.lever": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Lever",
+			          "ConceptualProperty": "lever"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "lever": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "lever name": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "device": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.491
+			          }
+			        },
+			        {
+			          "pedal": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "control": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "treadle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.476
+			          }
+			        },
+			        {
+			          "handle": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "knob": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        },
+			        {
+			          "switch": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.452
+			          }
+			        }
+			      ],
+			      "NameType": "Name"
+			    },
+			    "lever.n_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Lever",
+			          "ConceptualProperty": "n_groups"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "n group": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "n_groups": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "n category": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "n organization": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "n bracket": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "n class": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "n crew": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "n team": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "Groups": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "lever.n_above": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Lever",
+			          "ConceptualProperty": "n_above"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "n above": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "n_above": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "Groups above the median": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "lever.median_late_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Lever",
+			          "ConceptualProperty": "median_late_rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "median late rate": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "median_late_rate": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "median late degree": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "median late frequency": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "median late percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "median late ratio": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "median late quotient": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "median late amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "median late proportion": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "median late speed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "median late level": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "median late scale": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "Median group late rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "lever.late_order_removed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Lever",
+			          "ConceptualProperty": "late_orders_removed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "late order removed": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "late_orders_removed": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "late instruction removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "late direction removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "late edict removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "late command removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "late directive removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "late demand removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "late mandate removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "late imperative removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "late stability removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "late harmony removed": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "Late orders removed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
@@ -5127,6 +5814,217 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
+			    "lever_has_late_order_removed": {
+			      "Binding": {
+			        "ConceptualEntity": "Lever"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "lever": {
+			          "Target": {
+			            "Entity": "lever"
+			          }
+			        },
+			        "lever.late_order_removed": {
+			          "Target": {
+			            "Entity": "lever.late_order_removed"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "lever"
+			            },
+			            "Object": {
+			              "Role": "lever.late_order_removed"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "levers_have_late_order_removed"
+			        }
+			      ]
+			    },
+			    "lever_has_median_late_rate": {
+			      "Binding": {
+			        "ConceptualEntity": "Lever"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "lever": {
+			          "Target": {
+			            "Entity": "lever"
+			          }
+			        },
+			        "lever.median_late_rate": {
+			          "Target": {
+			            "Entity": "lever.median_late_rate"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "lever"
+			            },
+			            "Object": {
+			              "Role": "lever.median_late_rate"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "levers_have_median_late_rates"
+			        }
+			      ]
+			    },
+			    "lever_has_n_above": {
+			      "Binding": {
+			        "ConceptualEntity": "Lever"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "lever": {
+			          "Target": {
+			            "Entity": "lever"
+			          }
+			        },
+			        "lever.n_above": {
+			          "Target": {
+			            "Entity": "lever.n_above"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "lever"
+			            },
+			            "Object": {
+			              "Role": "lever.n_above"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "levers_have_n_above"
+			        }
+			      ]
+			    },
+			    "lever_has_n_group": {
+			      "Binding": {
+			        "ConceptualEntity": "Lever"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "lever": {
+			          "Target": {
+			            "Entity": "lever"
+			          }
+			        },
+			        "lever.n_group": {
+			          "Target": {
+			            "Entity": "lever.n_group"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "lever"
+			            },
+			            "Object": {
+			              "Role": "lever.n_group"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "levers_have_n_groups"
+			        }
+			      ]
+			    },
+			    "lever_has_lever": {
+			      "Binding": {
+			        "ConceptualEntity": "Lever"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "lever": {
+			          "Target": {
+			            "Entity": "lever"
+			          }
+			        },
+			        "lever.lever": {
+			          "Target": {
+			            "Entity": "lever.lever"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "lever"
+			            },
+			            "Object": {
+			              "Role": "lever.lever"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "levers_have_levers"
+			        },
+			        {
+			          "Name": {
+			            "Subject": {
+			              "Role": "lever"
+			            },
+			            "Name": {
+			              "Role": "lever.lever"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "levers_are_names_IDs_of_levers"
+			        }
+			      ]
+			    },
+			    "seller_has_entity__measure_seller_list_note": {
+			      "Binding": {
+			        "ConceptualEntity": "Seller"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "seller": {
+			          "Target": {
+			            "Entity": "seller"
+			          }
+			        },
+			        "entity__measure.seller_list_note": {
+			          "Target": {
+			            "Entity": "entity__measure.seller_list_note"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "seller"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.seller_list_note"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "sellers_have_seller_list_note"
+			        }
+			      ]
+			    },
 			    "order_has_entity__measure_seller_late_time": {
 			      "Binding": {
 			        "ConceptualEntity": "Orders"
@@ -5259,39 +6157,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "order_has_entity__measure_rate_flag": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "entity__measure.rate_flag": {
-			          "Target": {
-			            "Entity": "entity__measure.rate_flag"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Object": {
-			              "Role": "entity__measure.rate_flag"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "orders_have_rate_flag"
-			        }
-			      ]
-			    },
 			    "order_has_distance_band_order": {
 			      "Binding": {
 			        "ConceptualEntity": "Orders"
@@ -5388,72 +6253,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "orders_have_late_orders_shown"
-			        }
-			      ]
-			    },
-			    "seller_has_rank_late": {
-			      "Binding": {
-			        "ConceptualEntity": "Seller"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "seller": {
-			          "Target": {
-			            "Entity": "seller"
-			          }
-			        },
-			        "seller.rank_late": {
-			          "Target": {
-			            "Entity": "seller.rank_late"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "seller"
-			            },
-			            "Object": {
-			              "Role": "seller.rank_late"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "sellers_have_rank_late"
-			        }
-			      ]
-			    },
-			    "seller_has_rank_rate": {
-			      "Binding": {
-			        "ConceptualEntity": "Seller"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "seller": {
-			          "Target": {
-			            "Entity": "seller"
-			          }
-			        },
-			        "seller.rank_rate": {
-			          "Target": {
-			            "Entity": "seller.rank_rate"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "seller"
-			            },
-			            "Object": {
-			              "Role": "seller.rank_rate"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "sellers_have_rank_rates"
 			        }
 			      ]
 			    },
@@ -5879,39 +6678,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "order_has_entity__measure_small_mark": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "entity__measure.small_mark": {
-			          "Target": {
-			            "Entity": "entity__measure.small_mark"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Object": {
-			              "Role": "entity__measure.small_mark"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "orders_have_small_mark"
-			        }
-			      ]
-			    },
 			    "order_has_entity__measure_median_promised_days": {
 			      "Binding": {
 			        "ConceptualEntity": "Orders"
@@ -6041,26 +6807,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "orders_have_delivered_orders"
-			        },
-			        {
-			          "Adjective": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Adjectives": [
-			              {
-			                "Delivered": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Measurement": {
-			              "Role": "entity__measure.delivered_orders"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "delivered_orders_indicates_how_Delivered_orders_are"
 			        }
 			      ]
 			    },
@@ -6493,39 +7239,6 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "order_has_km": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "order.km": {
-			          "Target": {
-			            "Entity": "order.km"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Object": {
-			              "Role": "order.km"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "orders_have_km"
-			        }
-			      ]
-			    },
 			    "order_has_day_late": {
 			      "Binding": {
 			        "ConceptualEntity": "Orders"
@@ -6622,105 +7335,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "orders_have_delivery_days"
-			        }
-			      ]
-			    },
-			    "order_has_order_delivered_carrier_date": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "order.order_delivered_carrier_date": {
-			          "Target": {
-			            "Entity": "order.order_delivered_carrier_date"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Object": {
-			              "Role": "order.order_delivered_carrier_date"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "orders_have_order_delivered_carrier_dates"
-			        }
-			      ]
-			    },
-			    "order_has_order_approved_at": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "order.order_approved_at": {
-			          "Target": {
-			            "Entity": "order.order_approved_at"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Object": {
-			              "Role": "order.order_approved_at"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "orders_have_order_approved_at"
-			        }
-			      ]
-			    },
-			    "order_has_due": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "order.due": {
-			          "Target": {
-			            "Entity": "order.due"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "order"
-			            },
-			            "Object": {
-			              "Role": "order.due"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "orders_have_due"
 			        }
 			      ]
 			    },
@@ -6922,90 +7536,6 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "states_are_in_customer_states"
-			        }
-			      ]
-			    },
-			    "order_is_delivered_on_order_delivered_carrier_date": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "order.order_delivered_carrier_date": {
-			          "Target": {
-			            "Entity": "order.order_delivered_carrier_date"
-			          }
-			        }
-			      },
-			      "SemanticSlots": {
-			        "When": {
-			          "Role": "order.order_delivered_carrier_date"
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Verb": {
-			            "Verbs": [
-			              {
-			                "deliver": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Object": {
-			              "Role": "order"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.9,
-			          "ID": "orders_are_delivered_on_order_delivered_carrier_dates"
-			        }
-			      ]
-			    },
-			    "order_is_approved_on_order_approved_at": {
-			      "Binding": {
-			        "ConceptualEntity": "Orders"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "order": {
-			          "Target": {
-			            "Entity": "order"
-			          }
-			        },
-			        "order.order_approved_at": {
-			          "Target": {
-			            "Entity": "order.order_approved_at"
-			          }
-			        }
-			      },
-			      "SemanticSlots": {
-			        "When": {
-			          "Role": "order.order_approved_at"
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Verb": {
-			            "Verbs": [
-			              {
-			                "approve": {
-			                  "State": "Generated"
-			                }
-			              }
-			            ],
-			            "Object": {
-			              "Role": "order"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.9,
-			          "ID": "orders_are_approved_on_order_approved_at"
 			        }
 			      ]
 			    },

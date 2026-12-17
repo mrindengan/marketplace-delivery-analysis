@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["Orders","Order categories","_Measures","State","Category","Seller"]
+annotation PBI_QueryOrder = ["Orders","Order categories","_Measures","State","Category","Seller","Lever"]
 
 annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop"]
 
@@ -20,6 +20,7 @@ ref table _Measures
 ref table State
 ref table Category
 ref table Seller
+ref table Lever
 
 ref cultureInfo en-US
 
