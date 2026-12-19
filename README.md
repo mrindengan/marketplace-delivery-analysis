@@ -1,6 +1,34 @@
 # Late deliveries, unhappy customers (Olist)
 
-*Work in progress: Steps 1 to 7 done (the Power BI dashboard is built and checked against SQL, and the what-if is sized on page 3); findings come at Step 9.*
+*Work in progress: Steps 1 to 8 done (the Power BI dashboard is built and checked against SQL, the what-if is sized on page 3, and the 1-page memo is below); findings come at Step 9.*
+
+## Memo: where to act first on late deliveries
+
+<!-- AI-drafted from D-35, D-33 and M-170 (derived text), 19 Dec 2026 -->
+**For:** Head of Operations. **Decision:** which lever to fund first next quarter.
+
+**Situation.** 6,534 of 96,470 delivered orders (6.77%) arrived after the promised date (`sql/kpi_01_late_orders.sql`). We have no benchmark to call that rate good or bad.
+
+**Problem and evidence.** Late orders concentrate in a few sellers, but mostly go late after those sellers ship on time.
+
+| Headline number | Weak spot | Source |
+|---|---|---|
+| **62.42%** of late orders get 1-2 stars, against **9.23%** of on-time orders | Scored orders only (95,635 of 96,470). 74% of the late ones were reviewed before arrival; among those reviewed after arrival it is 25.08% | `sql/50_step7_checks.sql`, query 2 |
+| The top **33 sellers** hold **31.33%** of late orders | They also ship 25.64% of delivered orders, so part of this is size | `sql/kpi_03_seller_late_rate.sql`, `sql/55_top33_order_share.sql` |
+| **82%** of those sellers' late orders went late after an on-time hand-over | The data has no carrier column, so it cannot say why | `sql/51_step7_whatif.sql`, query 1 (the rest of 17.9%) |
+
+**Recommendation.** Sellers first, then product categories, then customer states. If every group above its lever's median late rate came down to it, late orders would fall by about 1,705 (sellers), 771 (categories) or 632 (states) (`sql/51_step7_whatif.sql`, query 2). The seller figure covers the 615 sellers with at least 30 orders; 2,333 smaller ones are left out (`sql/54_step8_parked_checks.sql`, query 1). The three overlap, so they cannot be added. The order holds under a stricter benchmark, but the sellers' lead over categories narrows from about 2.2 to 1.4 times (`sql/53_lever_benchmark_check.sql`).
+
+No single lever fixes lateness. Bringing the top 33 sellers down to the median removes about 692 late orders, one in ten, and takes the late rate from 6.77% to 6.06% (`sql/51_step7_whatif.sql`, query 1). That is a small change, and a scenario, not a forecast.
+
+**Next step.** Spend each lever's first money on finding the cause and a measured pilot, not a full rollout.
+1. **Sellers:** set a hand-over deadline rule for all, and look at what happens after the hand-over with the top 33. Compare both before and after with similar sellers outside the pilot.
+2. **Categories:** start with the 37 above the median (`sql/51_step7_whatif.sql`, query 2). Write the handling-time rule once the cause is known, and watch delivery time too.
+3. **States:** pull carrier data for the 13 above the median (`sql/54_step8_parked_checks.sql`, query 2), and test a change in the worst ones.
+
+Run them in parallel if there are people to do it; otherwise keep this order.
+
+**Read this as association, not cause.**
 
 ## Data load and reconciliation
 
